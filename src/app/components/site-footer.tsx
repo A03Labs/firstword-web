@@ -15,9 +15,6 @@ export function SiteFooter() {
             >
                 <Brand />
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    <Link className={plateLink} href="/bibles">
-                        Bible Translations
-                    </Link>
                     <Link className={plateLink} href="/privacy">
                         Privacy Policy
                     </Link>
@@ -27,9 +24,6 @@ export function SiteFooter() {
                     <Link className={plateLink} href="/delete-account">
                         Delete Account
                     </Link>
-                    <a className={plateLink} href={`mailto:${CONTACT_EMAIL}`}>
-                        Contact
-                    </a>
                 </div>
             </div>
         </footer>

@@ -6,7 +6,7 @@ import { btnInk, btnPaper, btnStore, btnStoreCaption, btnStoreName } from "./sty
  * Both links are store *searches*, matching how the Play link was originally
  * written. Swap in the canonical product URLs once each listing is live.
  */
-export const PLAY_STORE_URL = "https://play.google.com/store/search?q=FirstWord&c=apps";
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=xyz.alaboexcel.firstword";
 export const APP_STORE_URL = "https://apps.apple.com/search?term=FirstWord";
 
 type Tone = "paper" | "ink";
