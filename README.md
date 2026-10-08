@@ -136,7 +136,6 @@ None are required. Two are available:
 ```bash
 npm run dev                 # regenerate Bible data, then start the dev server
 npm run build:bible-data    # regenerate the preprocessed chapter files
-npm run retranslate -- run GENZ   # re-translate an edition with Claude (see docs/retranslation.md)
 npm run typecheck           # tsc --noEmit
 npm run lint                # eslint
 npm test                    # vitest run (regenerates data first)
