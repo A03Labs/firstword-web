@@ -2,12 +2,9 @@ import type { ReactNode } from "react";
 
 import { btnInk, btnPaper, btnStore, btnStoreCaption, btnStoreName } from "./styles";
 
-/**
- * Both links are store *searches*, matching how the Play link was originally
- * written. Swap in the canonical product URLs once each listing is live.
- */
+/** Canonical store listing URLs. */
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=xyz.alaboexcel.firstword";
-export const APP_STORE_URL = "https://apps.apple.com/search?term=FirstWord";
+export const APP_STORE_URL = "https://apps.apple.com/ng/app/firstword-bible-focus/id6807555556";
 
 type Tone = "paper" | "ink";
 
