@@ -430,7 +430,7 @@ export function BibleReader() {
                 ) : null}
                 {next ? (
                     <button className={`${btnTool} ml-auto`} onClick={() => turnTo(next)} type="button">
-                        <span>Next</span>
+                        <span>Next</span>{" "}
                         {formatReference(next.book, next.chapter)}
                     </button>
                 ) : null}
