@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { btnInk, btnPaper, btnStore, btnStoreCaption, btnStoreName } from "./styles";
+import { btnInk, btnPaper } from "./styles";
 
 /** Canonical store listing URLs. */
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=xyz.alaboexcel.firstword";
@@ -61,15 +61,15 @@ function StoreBadge({
 }) {
     return (
         <a
-            className={`${tone === "paper" ? btnPaper : btnInk} ${btnStore}`}
+            className={`${tone === "paper" ? btnPaper : btnInk} justify-start text-left sm:min-w-[12rem]`}
             href={href}
             target="_blank"
             rel="noreferrer"
         >
             {glyph}
             <span>
-                <span className={btnStoreCaption}>{caption}</span>
-                <span className={btnStoreName}>{name}</span>
+                <span className="block text-xs font-medium leading-tight">{caption}</span>
+                <span className="block text-base leading-snug">{name}</span>
             </span>
         </a>
     );

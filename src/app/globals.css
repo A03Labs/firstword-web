@@ -1,62 +1,93 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   FirstWord — theme tokens only.
-   Every visual decision lives in Tailwind utility classes in the components.
-   This file exists purely to declare the monochrome ramp and expose it to
-   Tailwind, so `bg-surface`, `text-muted`, `border-rule` etc. resolve.
+   FirstWord — theme tokens.
 
-   Light and dark are two sets of values for the same token names, swapped by
-   prefers-color-scheme. That keeps the markup free of `dark:` duplicates —
-   a component says `bg-surface` once and is correct in both themes.
+   Two rules hold the design together:
+
+   1. Black and white, except for highlighter ink. The `--mark-*` colours only
+      ever sit behind Scripture, the way they would in a printed Bible. They are
+      not for buttons, links, or decoration.
+   2. Scripture is set in `font-scripture` (Literata). Everything FirstWord says
+      itself is set in `font-sans` (DM Sans).
+
+   Light and dark are two sets of values for the same names, swapped by
+   prefers-color-scheme, so components need no `dark:` duplicates.
    --------------------------------------------------------------------------- */
 
 :root {
-    /* Paper */
-    --background: #f4f4f4;
-    --surface: #ffffff;
-    --surface-muted: #e4e4e4;
-    --rule: #d1d1d1;
+    color-scheme: light dark;
 
-    /* Ink */
-    --foreground: #121212;
-    --muted: #5a5a5a;
+    --background: #ffffff;
+    --surface-muted: #f1f1f1;
+    --rule: #d6d6d6;
+    --control-rule: #858585;
+    --foreground: #000000;
+    --muted: #595959;
 
-    /* The dark plate used for masthead, hero, and colophon */
-    --ink-panel: #121212;
-    --on-ink: #f4f4f4;
-    --on-ink-muted: #a1a1a1;
-    --rule-on-ink: #333333;
+    /* The black field: Focus mode, where the screen goes quiet. */
+    --ink-panel: #000000;
+    --on-ink: #ffffff;
+    --on-ink-muted: #ababab;
+
+    /* Highlighter ink. The same pens in both themes, always under black text. */
+    --mark-yellow: #ffe45c;
+    --mark-pink: #ffb8d6;
+    --mark-blue: #a8dcff;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #0f0f0f;
-        --surface: #191919;
-        --surface-muted: #242424;
+        --background: #000000;
+        --surface-muted: #1a1a1a;
         --rule: #333333;
+        --control-rule: #7a7a7a;
+        --foreground: #f2f2f2;
+        --muted: #a6a6a6;
 
-        --foreground: #f0f0f0;
-        --muted: #a0a0a0;
-
-        --ink-panel: #191919;
-        --on-ink: #f0f0f0;
-        --on-ink-muted: #a0a0a0;
-        --rule-on-ink: #3b3b3b;
+        --ink-panel: #1a1a1a;
+        --on-ink: #f2f2f2;
+        --on-ink-muted: #b0b0b0;
     }
 }
 
 @theme inline {
     --color-background: var(--background);
-    --color-surface: var(--surface);
     --color-surface-muted: var(--surface-muted);
     --color-rule: var(--rule);
+    --color-control-rule: var(--control-rule);
     --color-foreground: var(--foreground);
     --color-muted: var(--muted);
     --color-ink-panel: var(--ink-panel);
     --color-on-ink: var(--on-ink);
     --color-on-ink-muted: var(--on-ink-muted);
-    --color-rule-on-ink: var(--rule-on-ink);
+    --color-mark-yellow: var(--mark-yellow);
+    --color-mark-pink: var(--mark-pink);
+    --color-mark-blue: var(--mark-blue);
 
     --font-sans: var(--font-dm-sans), "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    --font-scripture: var(--font-literata), Charter, Georgia, serif;
+}
+
+/* A highlighter stroke. The background belongs to the inline box as a whole, so
+   growing its width draws the ink along each line in turn, like a pen. */
+@utility marked {
+    color: #000000;
+    background-image: linear-gradient(var(--mark), var(--mark));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    animation: draw-mark 650ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes draw-mark {
+    from {
+        color: inherit;
+        background-size: 0% 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marked {
+        animation: none;
+    }
 }

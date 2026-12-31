@@ -2,8 +2,7 @@ import { Suspense } from "react";
 
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import { displayLg, eyebrowOnInk, ledeOnInk, panel, shell } from "../components/styles";
-import { ATTRIBUTION } from "@/lib/bible/translations";
+import { displayXl } from "../components/styles";
 import { pageMetadata } from "@/lib/page-metadata";
 import { BibleReader } from "./reader";
 
@@ -17,31 +16,21 @@ export const metadata = pageMetadata({
 export default function ReadPage() {
     return (
         <>
-            <SiteHeader>
-                <div className="pb-12 pt-8 sm:pb-16 sm:pt-12">
-                    <p className={eyebrowOnInk}>Online reader</p>
-                    <h1 className={`${displayLg} mt-5 max-w-[16ch]`}>Read a chapter.</h1>
-                    <p className={`${ledeOnInk} mt-7 max-w-[58ch]`}>
-                        Pick a translation, a book, and a chapter. Every reference is in the URL, so
-                        a chapter can be bookmarked or sent to someone.
-                    </p>
-                </div>
-            </SiteHeader>
+            <SiteHeader />
 
-            <main className={`${shell} py-12 sm:py-16`}>
-                {/* The reader reads the query string, so it renders on the client;
-                    the fallback keeps the page from collapsing during hydration. */}
+            <main className="mx-auto w-[min(46rem,calc(100%-2.5rem))] pb-20 pt-6 sm:pt-10">
+                {/* The reader reads the query string, so it renders on the client; the
+                    fallback holds the page open until it does. */}
                 <Suspense
                     fallback={
-                        <div className={`${panel} p-5 text-sm text-muted sm:p-7`}>
-                            Loading the reader…
+                        <div className="min-h-screen">
+                            <h1 className={displayXl}>Read the Bible</h1>
+                            <p className="mt-8 text-muted">Loading the reader…</p>
                         </div>
                     }
                 >
                     <BibleReader />
                 </Suspense>
-
-                <p className="mt-10 max-w-[70ch] text-sm leading-6 text-muted">{ATTRIBUTION}</p>
             </main>
 
             <SiteFooter />

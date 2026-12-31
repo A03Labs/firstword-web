@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Literata } from "next/font/google";
 
 import "./globals.css";
 
@@ -7,6 +7,14 @@ const dmSans = DM_Sans({
     subsets: ["latin"],
     display: "swap",
     variable: "--font-dm-sans",
+});
+
+/** Drawn for long reading on screens. Used for Scripture and nothing else. */
+const literata = Literata({
+    subsets: ["latin"],
+    display: "swap",
+    axes: ["opsz"],
+    variable: "--font-literata",
 });
 
 const description =
@@ -35,10 +43,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    // Matches --ink-panel, so the browser chrome continues the masthead.
+    // Matches --background, so the browser chrome continues the page.
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#121212" },
-        { media: "(prefers-color-scheme: dark)", color: "#191919" },
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
     ],
 };
 
@@ -49,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         // back in, keeping smooth scroll for in-page anchors only.
         <html
             lang="en"
-            className={`${dmSans.variable} scroll-smooth motion-reduce:scroll-auto`}
+            className={`${dmSans.variable} ${literata.variable} scroll-smooth motion-reduce:scroll-auto`}
             data-scroll-behavior="smooth"
         >
             <body className="bg-background font-sans text-foreground antialiased selection:bg-foreground selection:text-background">

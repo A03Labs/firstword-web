@@ -2,19 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PageIntro } from "../../components/page-intro";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
-import {
-    btnInk,
-    displayLg,
-    displayMd,
-    eyebrowOnInk,
-    label,
-    ledeOnInk,
-    panel,
-    panelPad,
-    shell,
-} from "../../components/styles";
+import { btnInk, displayMd, label, shell, textLink } from "../../components/styles";
+import { VerseText } from "../../components/verse-text";
+import { readVerse } from "@/lib/bible/store";
 import {
     ATTRIBUTION,
     getTranslationBySlug,
@@ -46,7 +39,7 @@ function facts(translation: NonNullable<ReturnType<typeof getTranslationBySlug>>
     return [
         ["Translation", translation.name],
         ["Language", translation.language],
-        ["Text direction", translation.direction],
+        ["Text direction", "Left to right"],
         ["Source text", `${translation.source} (public domain)`],
         ["Verses", translation.verseCount.toLocaleString("en-US")],
         ["Translation ID", translation.id],
@@ -57,86 +50,85 @@ export default async function TranslationPage({ params }: Params) {
     const translation = getTranslationBySlug((await params).slug);
     if (!translation) notFound();
 
-    const readHref = `/read?translation=${translation.id}`;
+    const sample = await readVerse(translation, 43, 3, 16);
 
     return (
         <>
-            <SiteHeader>
-                <div className="pb-14 pt-8 sm:pb-20 sm:pt-12">
-                    <p className={eyebrowOnInk}>{translation.language}</p>
-                    <h1 className={`${displayLg} mt-5 max-w-[16ch]`}>{translation.name}</h1>
-                    <p className={`${ledeOnInk} mt-7 max-w-[58ch]`}>{translation.blurb}</p>
-                </div>
-            </SiteHeader>
+            <SiteHeader />
 
-            <main className={`${shell} py-12 sm:py-16`}>
-                <div className={`${panel} max-w-[68ch] divide-y divide-rule`}>
-                    {/* Monochrome, so the caveat earns its weight from a heavy rule and a
-                        filled band rather than from a colour. */}
-                    <div className="border-l-4 border-l-foreground bg-surface-muted p-5 sm:p-6">
-                        <p className="text-sm leading-6">
-                            <strong className="font-bold uppercase tracking-[0.08em]">
-                                Automated paraphrase.
-                            </strong>{" "}
-                            The wording is generated, not independently translated. It needs
-                            editorial and theological review before it is published or preached
-                            from, and it is not a critical text.
-                        </p>
+            <main>
+                <PageIntro title={translation.name}>
+                    <p>{translation.blurb}</p>
+                </PageIntro>
+
+                <div className="bg-surface-muted">
+                    <div className={`${shell} py-12 sm:py-16`}>
+                        {sample ? (
+                            <figure>
+                                <blockquote className="max-w-[34ch] font-scripture text-[clamp(1.6rem,3.3vw,2.6rem)] leading-[1.35] tracking-[-0.018em]">
+                                    <VerseText text={sample.text} />
+                                </blockquote>
+                                <figcaption className={`${label} mt-5`}>John 3:16</figcaption>
+                            </figure>
+                        ) : null}
+                        <Link
+                            className={`${btnInk} mt-8 w-full sm:w-auto`}
+                            href={`/read?translation=${translation.id}`}
+                        >
+                            Read the {translation.name}
+                        </Link>
+                    </div>
+                </div>
+
+                <div className={`${shell} grid gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20`}>
+                    <div className="grid content-start gap-14">
+                        <section>
+                            <h2 className={displayMd}>This is an automated paraphrase</h2>
+                            <p className="mt-4 max-w-[60ch] leading-7">
+                                The wording is generated, not independently translated. It needs
+                                editorial and theological review before it is published or preached
+                                from, and it is not a critical text.
+                            </p>
+                            <p className="mt-4 max-w-[60ch] text-sm leading-6 text-muted">
+                                {ATTRIBUTION}
+                            </p>
+                        </section>
+
+                        <section>
+                            <h2 className={displayMd}>Use it in your own app</h2>
+                            <p className="mt-4 max-w-[60ch] leading-7">
+                                The same text is available over a JSON API that needs no key or
+                                account.
+                            </p>
+                            <ul className="mt-4 grid gap-1 overflow-x-auto font-mono text-sm leading-7">
+                                <li>GET /api/bibles</li>
+                                <li>GET /api/bibles/{translation.id}</li>
+                                <li>GET /api/bibles/{translation.id}/43/3</li>
+                                <li>GET /api/bibles/{translation.id}/43/3/16</li>
+                            </ul>
+                        </section>
                     </div>
 
-                    <section className={panelPad}>
-                        <h2 className={displayMd}>Read it online</h2>
-                        <p className="mt-4 text-base leading-7">
-                            All {translation.verseCount.toLocaleString("en-US")} verses, chapter by
-                            chapter, in the online reader. No account needed.
-                        </p>
-
-                        <Link
-                            className={`${btnInk} mt-6 w-full uppercase tracking-[0.12em] sm:w-auto`}
-                            href={readHref}
-                        >
-                            Read online
-                        </Link>
-                    </section>
-
-                    <section className={panelPad}>
-                        <h2 className={label}>Details</h2>
-                        <dl className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,14ch)_minmax(0,1fr)] sm:gap-x-6">
+                    <section>
+                        <h2 className={displayMd}>Details</h2>
+                        <dl className="mt-5 border-t border-rule">
                             {facts(translation).map(([term, value]) => (
-                                <div className="contents" key={term}>
-                                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-                                        {term}
-                                    </dt>
-                                    <dd className="mb-2 text-sm leading-6 sm:mb-0">{value}</dd>
+                                <div
+                                    className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-4 border-b border-rule py-3.5"
+                                    key={term}
+                                >
+                                    <dt className="text-muted">{term}</dt>
+                                    <dd>{value}</dd>
                                 </div>
                             ))}
                         </dl>
-                    </section>
-
-                    <section className={panelPad}>
-                        <h2 className={label}>API</h2>
-                        <p className="mt-4 text-sm leading-6">
-                            The same text is available over an unauthenticated JSON API.
+                        <p className="mt-8">
+                            <Link className={textLink} href="/bibles">
+                                See all translations
+                            </Link>
                         </p>
-                        <ul className="mt-4 grid gap-2 font-mono text-xs leading-6">
-                            <li>GET /api/bibles</li>
-                            <li>GET /api/bibles/{translation.id}</li>
-                            <li>GET /api/bibles/{translation.id}/43/3</li>
-                            <li>GET /api/bibles/{translation.id}/43/3/16</li>
-                        </ul>
-                    </section>
-
-                    <section className={panelPad}>
-                        <h2 className={label}>Attribution</h2>
-                        <p className="mt-4 text-sm leading-6">{ATTRIBUTION}</p>
                     </section>
                 </div>
-
-                <p className="mt-10 text-sm">
-                    <Link className="underline decoration-1 underline-offset-4" href="/bibles">
-                        All translations
-                    </Link>
-                </p>
             </main>
 
             <SiteFooter />

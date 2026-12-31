@@ -3,28 +3,35 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/legal/contact";
 
 import { Brand } from "./brand";
-import { plate, plateLink, shell } from "./styles";
+import { navLink, shell } from "./styles";
 
 export { CONTACT_EMAIL };
 
+const links = [
+    ["Read", "/read"],
+    ["Translations", "/bibles"],
+    ["Privacy Policy", "/privacy"],
+    ["Terms of Use", "/terms"],
+    ["Delete Account", "/delete-account"],
+] as const;
+
 export function SiteFooter() {
     return (
-        <footer className={plate}>
+        <footer className="border-t border-rule">
             <div
-                className={`${shell} flex flex-col gap-6 pb-11 pt-10 sm:flex-row sm:items-center sm:justify-between`}
+                className={`${shell} flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between`}
             >
                 <Brand />
-                <div className="flex flex-wrap gap-x-6 gap-y-2">
-                    <Link className={plateLink} href="/privacy">
-                        Privacy Policy
-                    </Link>
-                    <Link className={plateLink} href="/terms">
-                        Terms of Use
-                    </Link>
-                    <Link className={plateLink} href="/delete-account">
-                        Delete Account
-                    </Link>
-                </div>
+                <nav className="flex flex-wrap gap-x-7 gap-y-1" aria-label="Footer">
+                    {links.map(([name, href]) => (
+                        <Link className={navLink} href={href} key={href}>
+                            {name}
+                        </Link>
+                    ))}
+                    <a className={navLink} href={`mailto:${CONTACT_EMAIL}`}>
+                        Contact
+                    </a>
+                </nav>
             </div>
         </footer>
     );

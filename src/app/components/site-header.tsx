@@ -1,37 +1,24 @@
 import Link from "next/link";
 
-import { CONTACT_EMAIL } from "@/lib/legal/contact";
-
 import { Brand } from "./brand";
-import { btnQuiet, plate, plateLink, shell } from "./styles";
+import { navLink, shell } from "./styles";
 
-type SiteHeaderProps = {
-    /** Rendered under the bar, inside the same ink plate (page title, lede). */
-    children?: React.ReactNode;
-    /** Links to leave out — the current page, or support links that belong only in the colophon. */
-    hide?: readonly string[];
-};
-
-export function SiteHeader({ children }: SiteHeaderProps) {
+export function SiteHeader() {
     return (
-        <header className={plate}>
-            <div className={shell}>
-                <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4 sm:py-5 sm:gap-6">
-                    <Brand />
-                    <nav className="flex items-center gap-3 sm:gap-[clamp(1rem,3vw,1.75rem)]" aria-label="Site">
-                        <Link className={plateLink} href="/bibles">
-                            <span className="hidden sm:inline">Bible </span>Translations
-                        </Link>
-                        <a className={plateLink} href={`mailto:${CONTACT_EMAIL}`}>
-                            Contact
-                        </a>
-                        {/* <Link className={btnQuiet} href="/#download">
-                            Get Started
-                        </Link> */}
-                    </nav>
-                </div>
-                {children}
-            </div>
+        <header className={`${shell} flex items-center justify-between gap-4 py-4 sm:py-5`}>
+            <Brand />
+            <nav className="flex items-center gap-5 sm:gap-8" aria-label="Site">
+                <Link className={navLink} href="/read">
+                    Read
+                </Link>
+                <Link className={navLink} href="/bibles">
+                    Translations
+                </Link>
+                {/* The homepage opens with the store links, so on a phone the brand covers this. */}
+                <Link className={`${navLink} max-sm:hidden`} href="/#download">
+                    Get the app
+                </Link>
+            </nav>
         </header>
     );
 }

@@ -1,33 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
 
 /**
- * The dove-and-open-book emblem, cut out of the full logo lockup — the site
- * spells "FirstWord" in DM Sans beside it rather than reusing the logo's own
- * wordmark, so the two never compete.
- *
- * The art is white with a transparent ground, so it reads on the ink plate
- * (`plate`) and nowhere else. `/images/logo-mark.png` is drawn slightly heavier
- * than the source hairlines so it survives the downscale to ~36px.
+ * The dove-and-open-book emblem. The art is white on transparent, so it is used
+ * as a mask and painted in the current text colour, which lets it sit on paper,
+ * on the black field, and in either theme.
  */
-export function BrandMark() {
+export function BrandMark({ className = "size-10" }: { className?: string }) {
     return (
-        <Image
-            className="size-9 shrink-0"
-            src="/images/logo-mark.png"
-            alt=""
-            width={72}
-            height={72}
-            priority
+        <span
+            aria-hidden="true"
+            className={`block shrink-0 bg-current [mask:url(/images/logo-mark.png)_center/contain_no-repeat] ${className}`}
         />
     );
 }
 
-export function Brand({ href = "/" }: { href?: string }) {
+export function Brand() {
     return (
         <Link
-            className="inline-flex items-center gap-2.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-ink"
-            href={href}
+            className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-lg font-bold tracking-[-0.03em] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            href="/"
         >
             <BrandMark />
             FirstWord

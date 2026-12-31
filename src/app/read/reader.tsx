@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
-import { label, panel } from "../components/styles";
+import { btnTool, displayXl, label, textLink } from "../components/styles";
+import { plainVerse, VerseText } from "../components/verse-text";
 import { BOOKS, formatReference, getBook } from "@/lib/bible/books";
 import {
     getTranslation,
@@ -84,7 +85,7 @@ function nextChapter(reference: Reference): Reference | null {
 /** `John 3:16 — text (Gen Z Bible)`, the form used for both copy and share. */
 function verseCitation(reference: Reference, verse: Verse): string {
     const name = getTranslation(reference.translationId)?.name ?? reference.translationId;
-    return `${formatReference(reference.book, reference.chapter, verse.verse)} — ${verse.text} (${name})`;
+    return `${formatReference(reference.book, reference.chapter, verse.verse)} — ${plainVerse(verse.text)} (${name})`;
 }
 
 function verseUrl(reference: Reference, verse: Verse): string {
@@ -94,14 +95,14 @@ function verseUrl(reference: Reference, verse: Verse): string {
 
 /* --- Controls ----------------------------------------------------------- */
 
+/** A native select, for the platform's own picker on phones, with one shared chevron. */
 const selectClass =
-    "min-h-11 w-full appearance-none rounded border border-rule bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+    "min-h-12 w-full cursor-pointer appearance-none truncate rounded-lg border border-control-rule bg-background bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2012%208%22%3E%3Cpath%20d=%22m1%201.5%205%205%205-5%22%20fill=%22none%22%20stroke=%22%23858585%22%20stroke-width=%222%22/%3E%3C/svg%3E')] bg-[length:0.75rem] bg-[position:right_0.85rem_center] bg-no-repeat py-2 pl-3.5 pr-9 text-base font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
-const navButtonClass =
-    "inline-flex min-h-11 items-center gap-2 rounded border border-rule bg-surface px-4 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none";
+const barButtonClass =
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3.5 text-sm font-semibold transition-colors duration-150 hover:bg-background/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-background motion-reduce:transition-none";
 
-const verseActionClass =
-    "rounded px-2 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-muted transition-colors duration-150 hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none";
+const selectedStyle = { "--mark": "var(--mark-yellow)" } as CSSProperties;
 
 export function BibleReader() {
     const router = useRouter();
@@ -113,6 +114,7 @@ export function BibleReader() {
     const { translationId, book, chapter } = reference;
 
     const [notice, setNotice] = useState<string | null>(null);
+    const [selection, setSelection] = useState<{ key: string; verse: number } | null>(null);
     const [reloadToken, setReloadToken] = useState(0);
     const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -123,6 +125,13 @@ export function BibleReader() {
     const requestKey = `${translationId}/${book}/${chapter}#${reloadToken}`;
     const [loaded, setLoaded] = useState<{ key: string; result: Settled } | null>(null);
     const state: LoadState = loaded?.key === requestKey ? loaded.result : { status: "loading" };
+
+    // Stored against its chapter, for the same reason: turning the page clears it.
+    const chapterKey = `${translationId}/${book}/${chapter}`;
+    const selected =
+        state.status === "ready" && selection?.key === chapterKey
+            ? state.verses.find(({ verse }) => verse === selection.verse)
+            : undefined;
 
     const translation = getTranslation(translationId);
     const bookEntry = getBook(book);
@@ -163,6 +172,19 @@ export function BibleReader() {
                     return;
                 }
                 settle({ status: "ready", verses: payload.verses });
+
+                // A shared link names its verse in the hash, but the verses did not
+                // exist when the browser looked for it.
+                const linked = /^#v([1-9][0-9]{0,2})$/.exec(window.location.hash);
+                if (linked) {
+                    setSelection({
+                        key: `${translationId}/${book}/${chapter}`,
+                        verse: Number(linked[1]),
+                    });
+                    requestAnimationFrame(() =>
+                        document.getElementById(`v${linked[1]}`)?.scrollIntoView({ block: "center" }),
+                    );
+                }
             })
             .catch((error: unknown) => {
                 // An aborted request is a superseded navigation, not a failure.
@@ -192,6 +214,25 @@ export function BibleReader() {
 
     function goTo(next: Reference) {
         router.replace(`/read?${referenceQuery(next)}`, { scroll: false });
+    }
+
+    /** Turning the page from the foot of a chapter starts the next one at its top. */
+    function turnTo(next: Reference) {
+        goTo(next);
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function toggleVerse(verse: number) {
+        // Finishing a drag to select text is not a tap on the verse.
+        if (window.getSelection()?.toString()) return;
+        setSelection(selected?.verse === verse ? null : { key: chapterKey, verse });
+    }
+
+    function onVerseKeyDown(event: KeyboardEvent, verse: number) {
+        if (event.key === "Escape") setSelection(null);
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        setSelection(selected?.verse === verse ? null : { key: chapterKey, verse });
     }
 
     async function copy(verse: Verse) {
@@ -232,195 +273,223 @@ export function BibleReader() {
     const chapterCount = bookEntry?.chapters ?? 1;
 
     return (
-        <div className="grid gap-8">
-            {/* --- Pickers --- */}
-            <div className={`${panel} p-4 sm:p-5`}>
-                <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
-                    <label className="grid gap-2">
-                        <span className={label}>Translation</span>
-                        <select
-                            className={selectClass}
-                            value={translationId}
-                            onChange={(event) => {
-                                const value = event.target.value;
-                                if (isTranslationId(value)) goTo({ ...reference, translationId: value });
-                            }}
-                        >
-                            {TRANSLATIONS.map((option) => (
-                                <option key={option.id} value={option.id}>
-                                    {option.name}
+        <div>
+            <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_7rem] sm:gap-4">
+                <label className="col-span-2 grid gap-1.5 sm:col-span-1">
+                    <span className={label}>Translation</span>
+                    <select
+                        className={selectClass}
+                        value={translationId}
+                        onChange={(event) => {
+                            const value = event.target.value;
+                            if (isTranslationId(value)) goTo({ ...reference, translationId: value });
+                        }}
+                    >
+                        {TRANSLATIONS.map((option) => (
+                            <option key={option.id} value={option.id}>
+                                {option.name}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+
+                <label className="grid gap-1.5">
+                    <span className={label}>Book</span>
+                    <select
+                        className={selectClass}
+                        value={book}
+                        onChange={(event) =>
+                            // Chapter resets to 1: the current chapter may not exist in
+                            // the newly selected book.
+                            goTo({ ...reference, book: Number(event.target.value), chapter: 1 })
+                        }
+                    >
+                        <optgroup label="Old Testament">
+                            {BOOKS.filter((entry) => entry.testament === "old").map((entry) => (
+                                <option key={entry.number} value={entry.number}>
+                                    {entry.name}
                                 </option>
                             ))}
-                        </select>
-                    </label>
-
-                    <label className="grid gap-2">
-                        <span className={label}>Book</span>
-                        <select
-                            className={selectClass}
-                            value={book}
-                            onChange={(event) =>
-                                // Chapter resets to 1: the current chapter may not exist in
-                                // the newly selected book.
-                                goTo({ ...reference, book: Number(event.target.value), chapter: 1 })
-                            }
-                        >
-                            <optgroup label="Old Testament">
-                                {BOOKS.filter((entry) => entry.testament === "old").map((entry) => (
-                                    <option key={entry.number} value={entry.number}>
-                                        {entry.name}
-                                    </option>
-                                ))}
-                            </optgroup>
-                            <optgroup label="New Testament">
-                                {BOOKS.filter((entry) => entry.testament === "new").map((entry) => (
-                                    <option key={entry.number} value={entry.number}>
-                                        {entry.name}
-                                    </option>
-                                ))}
-                            </optgroup>
-                        </select>
-                    </label>
-
-                    <label className="grid gap-2">
-                        <span className={label}>Chapter</span>
-                        <select
-                            className={selectClass}
-                            value={chapter}
-                            onChange={(event) =>
-                                goTo({ ...reference, chapter: Number(event.target.value) })
-                            }
-                        >
-                            {Array.from({ length: chapterCount }, (_, index) => index + 1).map(
-                                (option) => (
-                                    <option key={option} value={option}>
-                                        {option}
-                                    </option>
-                                ),
-                            )}
-                        </select>
-                    </label>
-                </div>
-            </div>
-
-            {/* --- Chapter --- */}
-            <div className={panel}>
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule p-4 sm:p-5">
-                    <div className="min-w-0">
-                        <h2 className="text-[clamp(1.35rem,3vw,1.9rem)] font-normal leading-tight tracking-[-0.03em]">
-                            {formatReference(book, chapter)}
-                        </h2>
-                        <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted">
-                            {translation?.name}
-                        </p>
-                    </div>
-                    <nav className="flex gap-2" aria-label="Chapter">
-                        <button
-                            className={navButtonClass}
-                            type="button"
-                            disabled={previous === null}
-                            onClick={() => previous && goTo(previous)}
-                        >
-                            <span aria-hidden="true">&larr;</span> Prev
-                        </button>
-                        <button
-                            className={navButtonClass}
-                            type="button"
-                            disabled={next === null}
-                            onClick={() => next && goTo(next)}
-                        >
-                            Next <span aria-hidden="true">&rarr;</span>
-                        </button>
-                    </nav>
-                </div>
-
-                {/* aria-live so a screen reader hears the chapter swap, the spinner
-                    text, and the error without the focus moving. */}
-                <div className="p-5 sm:p-7" aria-busy={state.status === "loading"} aria-live="polite">
-                    {state.status === "loading" ? (
-                        <p className="text-sm text-muted">Loading {formatReference(book, chapter)}…</p>
-                    ) : null}
-
-                    {state.status === "error" ? (
-                        <div className="max-w-[60ch]">
-                            <p className="text-base leading-7">{state.message}</p>
-                            <div className="mt-5 flex flex-wrap gap-3">
-                                {state.retriable ? (
-                                    <button
-                                        className={navButtonClass}
-                                        type="button"
-                                        onClick={() => setReloadToken((token) => token + 1)}
-                                    >
-                                        Try again
-                                    </button>
-                                ) : null}
-                                <button
-                                    className={navButtonClass}
-                                    type="button"
-                                    onClick={() => goTo(DEFAULT_REFERENCE)}
-                                >
-                                    Go to Genesis 1
-                                </button>
-                            </div>
-                        </div>
-                    ) : null}
-
-                    {state.status === "ready" ? (
-                        <ol className="grid gap-5">
-                            {state.verses.map((verse) => (
-                                <li
-                                    className="group scroll-mt-24 target:bg-surface-muted"
-                                    id={`v${verse.verse}`}
-                                    key={verse.verse}
-                                >
-                                    <div className="flex gap-3 sm:gap-4">
-                                        <span className="w-6 shrink-0 pt-1 text-xs font-semibold tabular-nums tracking-[0.1em] text-muted">
-                                            {verse.verse}
-                                        </span>
-                                        <div className="min-w-0">
-                                            <p className="text-[1.05rem] leading-[1.75]">
-                                                {verse.text}
-                                            </p>
-                                            {/* Always in the DOM — hover-only actions would be
-                                                unreachable by touch and by keyboard. */}
-                                            <div className="mt-2 flex gap-1">
-                                                <button
-                                                    className={verseActionClass}
-                                                    type="button"
-                                                    onClick={() => void copy(verse)}
-                                                >
-                                                    Copy
-                                                </button>
-                                                <button
-                                                    className={verseActionClass}
-                                                    type="button"
-                                                    onClick={() => void share(verse)}
-                                                >
-                                                    Share
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
+                        </optgroup>
+                        <optgroup label="New Testament">
+                            {BOOKS.filter((entry) => entry.testament === "new").map((entry) => (
+                                <option key={entry.number} value={entry.number}>
+                                    {entry.name}
+                                </option>
                             ))}
-                        </ol>
-                    ) : null}
-                </div>
+                        </optgroup>
+                    </select>
+                </label>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule p-4 sm:p-5">
-                    <p className="text-xs leading-5 text-muted">{PARAPHRASE_WARNING}</p>
-                    <Link
-                        className="text-xs font-semibold uppercase tracking-[0.12em] underline decoration-1 underline-offset-4"
-                        href={`/bibles/${translation?.slug ?? ""}`}
+                <label className="grid gap-1.5">
+                    <span className={label}>Chapter</span>
+                    <select
+                        className={selectClass}
+                        value={chapter}
+                        onChange={(event) =>
+                            goTo({ ...reference, chapter: Number(event.target.value) })
+                        }
                     >
-                        About this translation
-                    </Link>
-                </div>
+                        {Array.from({ length: chapterCount }, (_, index) => index + 1).map(
+                            (option) => (
+                                <option key={option} value={option}>
+                                    {option}
+                                </option>
+                            ),
+                        )}
+                    </select>
+                </label>
             </div>
 
-            {/* Status messages for copy/share. `role="status"` announces them
-                without stealing focus from the verse that was acted on. */}
-            <p className="min-h-5 text-xs text-muted" role="status">
+            <h1 className={`${displayXl} mt-12 sm:mt-16`}>{formatReference(book, chapter)}</h1>
+
+            {/* aria-live so a screen reader hears the chapter swap, the loading text,
+                and the error without the focus moving. */}
+            <div
+                aria-busy={state.status === "loading"}
+                aria-live="polite"
+                className="mt-8 min-h-[50vh] sm:mt-10"
+            >
+                {state.status === "loading" ? (
+                    <p className="text-muted">Loading {formatReference(book, chapter)}…</p>
+                ) : null}
+
+                {state.status === "error" ? (
+                    <div className="max-w-[60ch]">
+                        <p className="text-lg leading-8">{state.message}</p>
+                        <div className="mt-5 flex flex-wrap gap-3">
+                            {state.retriable ? (
+                                <button
+                                    className={btnTool}
+                                    onClick={() => setReloadToken((token) => token + 1)}
+                                    type="button"
+                                >
+                                    Try again
+                                </button>
+                            ) : null}
+                            <button
+                                className={btnTool}
+                                onClick={() => goTo(DEFAULT_REFERENCE)}
+                                type="button"
+                            >
+                                Go to Genesis 1
+                            </button>
+                        </div>
+                    </div>
+                ) : null}
+
+                {state.status === "ready" ? (
+                    <ol className="grid gap-3 font-scripture text-[1.2rem] leading-[1.7] sm:text-[1.35rem]">
+                        {state.verses.map(({ verse, text }) => (
+                            <li
+                                className="grid scroll-mt-24 grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[2.75rem_minmax(0,1fr)]"
+                                id={`v${verse}`}
+                                key={verse}
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="pt-[0.45em] font-sans text-[0.8rem] font-medium leading-none tabular-nums text-muted sm:pt-[0.6em]"
+                                >
+                                    {verse}
+                                </span>
+                                <p>
+                                    <span
+                                        aria-label={`Verse ${verse}. ${plainVerse(text)}`}
+                                        aria-pressed={selected?.verse === verse}
+                                        className={`cursor-pointer py-[0.1em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground ${selected?.verse === verse ? "marked" : ""}`}
+                                        onClick={() => toggleVerse(verse)}
+                                        onKeyDown={(event) => onVerseKeyDown(event, verse)}
+                                        role="button"
+                                        style={selectedStyle}
+                                        tabIndex={0}
+                                    >
+                                        <VerseText text={text} />
+                                    </span>
+                                </p>
+                            </li>
+                        ))}
+                    </ol>
+                ) : null}
+            </div>
+
+            <nav
+                aria-label="Chapter"
+                className="mt-14 flex flex-wrap justify-between gap-3 border-t border-rule pt-6"
+            >
+                {previous ? (
+                    <button className={btnTool} onClick={() => turnTo(previous)} type="button">
+                        <span className="sr-only">Previous chapter: </span>
+                        {formatReference(previous.book, previous.chapter)}
+                    </button>
+                ) : null}
+                {next ? (
+                    <button className={`${btnTool} ml-auto`} onClick={() => turnTo(next)} type="button">
+                        <span>Next</span>
+                        {formatReference(next.book, next.chapter)}
+                    </button>
+                ) : null}
+            </nav>
+
+            <p className="mt-8 text-sm leading-6 text-muted">
+                {PARAPHRASE_WARNING}{" "}
+                <Link
+                    className={`${textLink} text-foreground`}
+                    href={`/bibles/${translation?.slug ?? ""}`}
+                >
+                    About this translation
+                </Link>
+            </p>
+
+            {/* Verse tools. One bar for the chosen verse, in thumb reach on a phone,
+                rather than a pair of buttons under every line of Scripture. */}
+            {selected ? (
+                <div className="pointer-events-none sticky bottom-4 z-10 mt-8 flex justify-center">
+                    <div
+                        aria-label="Verse tools"
+                        className="pointer-events-auto flex items-center gap-1 rounded-full bg-foreground py-1.5 pl-5 pr-1.5 text-background"
+                        role="group"
+                    >
+                        <span className="mr-2 whitespace-nowrap text-sm font-semibold">
+                            {bookEntry?.name} {chapter}:{selected.verse}
+                        </span>
+                        <button
+                            className={barButtonClass}
+                            onClick={() => void copy(selected)}
+                            type="button"
+                        >
+                            Copy
+                        </button>
+                        <button
+                            className={barButtonClass}
+                            onClick={() => void share(selected)}
+                            type="button"
+                        >
+                            Share
+                        </button>
+                        <button
+                            aria-label="Clear selection"
+                            className={barButtonClass}
+                            onClick={() => setSelection(null)}
+                            type="button"
+                        >
+                            <svg aria-hidden="true" height="12" viewBox="0 0 12 12" width="12">
+                                <path d="m1 1 10 10M11 1 1 11" stroke="currentColor" strokeWidth="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            ) : null}
+
+            {/* Copy and share results. `role="status"` announces them without taking
+                focus from the verse that was acted on. */}
+            <p
+                className={
+                    notice
+                        ? "fixed inset-x-0 top-4 z-20 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
+                        : "sr-only"
+                }
+                role="status"
+            >
                 {notice}
             </p>
         </div>

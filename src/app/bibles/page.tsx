@@ -1,20 +1,11 @@
-import Link from "next/link";
+import { ATTRIBUTION } from "@/lib/bible/translations";
+import { pageMetadata } from "@/lib/page-metadata";
 
+import { PageIntro } from "../components/page-intro";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import {
-    btnInk,
-    displayLg,
-    displayMd,
-    eyebrowOnInk,
-    label,
-    ledeOnInk,
-    panel,
-    panelPad,
-    shell,
-} from "../components/styles";
-import { ATTRIBUTION, TRANSLATIONS } from "@/lib/bible/translations";
-import { pageMetadata } from "@/lib/page-metadata";
+import { shell } from "../components/styles";
+import { SAMPLE_REFERENCE, TranslationList } from "../components/translation-list";
 
 export const metadata = pageMetadata({
     title: "Bible Translations",
@@ -26,60 +17,21 @@ export const metadata = pageMetadata({
 export default function BiblesIndexPage() {
     return (
         <>
-            <SiteHeader>
-                <div className="pb-14 pt-8 sm:pb-20 sm:pt-12">
-                    <p className={eyebrowOnInk}>Open data</p>
-                    <h1 className={`${displayLg} mt-5 max-w-[16ch]`}>Bible translations.</h1>
-                    <p className={`${ledeOnInk} mt-7 max-w-[58ch]`}>
-                        Two paraphrase editions of the public-domain World English Bible, free to
-                        read in the browser. No account needed.
+            <SiteHeader />
+
+            <main>
+                <PageIntro title="Bible translations">
+                    <p>
+                        Two paraphrase editions of the public-domain World English Bible, free to read
+                        in the browser with no account. This is {SAMPLE_REFERENCE} in each.
                     </p>
-                </div>
-            </SiteHeader>
+                </PageIntro>
 
-            <main className={`${shell} py-12 sm:py-16`}>
-                <div className="grid gap-6 sm:grid-cols-2">
-                    {TRANSLATIONS.map((translation) => (
-                        <section
-                            className={`${panel} ${panelPad} flex flex-col`}
-                            key={translation.id}
-                        >
-                            <p className={label}>{translation.language}</p>
-                            <h2 className={`${displayMd} mt-3`}>{translation.name}</h2>
-                            <p className="mt-4 text-base leading-7 text-muted">
-                                {translation.blurb}
-                            </p>
-                            <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
-                                <div>
-                                    <dt className={label}>Verses</dt>
-                                    <dd className="mt-1 tabular-nums">
-                                        {translation.verseCount.toLocaleString("en-US")}
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt className={label}>ID</dt>
-                                    <dd className="mt-1 font-mono">{translation.id}</dd>
-                                </div>
-                            </dl>
-                            <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                                <Link
-                                    className={`${btnInk} uppercase tracking-[0.12em]`}
-                                    href={`/read?translation=${translation.id}`}
-                                >
-                                    Read online
-                                </Link>
-                                <Link
-                                    className="inline-flex min-h-[3.25rem] items-center text-sm font-semibold underline decoration-1 underline-offset-4"
-                                    href={`/bibles/${translation.slug}`}
-                                >
-                                    Details
-                                </Link>
-                            </div>
-                        </section>
-                    ))}
+                <div className={`${shell} pb-20 sm:pb-28`}>
+                    <h2 className="sr-only">Editions</h2>
+                    <TranslationList />
+                    <p className="mt-7 max-w-[75ch] text-sm leading-6 text-muted">{ATTRIBUTION}</p>
                 </div>
-
-                <p className="mt-10 max-w-[70ch] text-sm leading-6 text-muted">{ATTRIBUTION}</p>
             </main>
 
             <SiteFooter />

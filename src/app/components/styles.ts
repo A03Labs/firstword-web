@@ -1,70 +1,47 @@
 /**
- * Tailwind class strings shared across routes.
- *
- * These are plain utility strings, not a CSS layer — they exist so that the
- * page shell, the type scale, and the buttons stay identical across the three
- * routes instead of being retyped and drifting.
+ * Tailwind class strings shared across routes, so the page shell, the type
+ * scale, and the buttons stay identical instead of being retyped and drifting.
+ * The rules behind them are at the top of `globals.css`.
  */
 
-/** Page gutter + max measure, used by every full-width band. */
-export const shell = "mx-auto w-[min(1120px,calc(100%-3rem))] sm:w-[min(1120px,calc(100%-3.5rem))]";
+/** Page gutter and max measure, used by every full-width band. */
+export const shell = "mx-auto w-[min(1200px,calc(100%-2.5rem))] sm:w-[min(1200px,calc(100%-4rem))]";
+
+/** Vertical rhythm between the major bands of a page. */
+export const band = "py-16 sm:py-24 lg:py-28";
 
 /* --- Type ---------------------------------------------------------------- */
 
-/** Display type. Tracking tightens only once the size is actually large, so
- *  small screens keep their word spacing instead of inheriting -0.055em. */
 export const displayXl =
-    "text-[clamp(2.75rem,9.5vw,6.75rem)] font-normal leading-[1.02] tracking-[-0.03em] text-balance sm:tracking-[-0.055em]";
+    "text-[clamp(2.9rem,7.4vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-balance";
 export const displayLg =
-    "text-[clamp(2.25rem,6.5vw,4rem)] font-normal leading-[1.04] tracking-[-0.03em] text-balance sm:tracking-[-0.045em]";
+    "text-[clamp(2.25rem,5.2vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.038em] text-balance";
 export const displayMd =
-    "text-[clamp(1.6rem,3.6vw,2.35rem)] font-normal leading-[1.1] tracking-[-0.03em] text-balance";
+    "text-[clamp(1.5rem,2.6vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-balance";
 
-export const lede = "text-[clamp(1.05rem,1.6vw,1.2rem)] leading-[1.65] text-muted";
-export const ledeOnInk = "text-[clamp(1.05rem,1.6vw,1.2rem)] leading-[1.65] text-on-ink-muted";
+const ledeSize = "text-lg leading-[1.6] sm:text-xl sm:leading-[1.55]";
+export const lede = `${ledeSize} text-muted`;
+export const ledeOnInk = `${ledeSize} text-on-ink-muted`;
 
-/** Small caps-ish meta label. */
-export const label = "text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted";
-export const labelOnInk = "text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-on-ink-muted";
-
-/** Section kicker. Monochrome, so it earns its emphasis from weight and
- *  letterspacing rather than from a colour. */
-export const eyebrow = "text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-foreground";
-export const eyebrowOnInk = "text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-on-ink";
+/** Names a control, a term, or a source. Sentence case. */
+export const label = "text-sm font-medium text-muted";
 
 /* --- Controls ------------------------------------------------------------ */
 
-const btnBase =
-    "inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded border border-transparent px-6 text-sm font-semibold no-underline transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[3px] motion-reduce:transition-none";
+const focusRing =
+    "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-current";
 
-/** Solid ink on a paper background. */
-export const btnInk = `${btnBase} bg-foreground text-background hover:bg-muted focus-visible:outline-foreground`;
+const btnBase = `inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 text-base font-semibold no-underline transition-opacity duration-150 hover:opacity-80 ${focusRing} motion-reduce:transition-none`;
 
-/** Solid paper on the ink plate. */
-export const btnPaper = `${btnBase} bg-on-ink text-ink-panel hover:bg-on-ink-muted focus-visible:outline-on-ink`;
+/** Solid ink on paper. The ring is named because `current` would be the label's colour. */
+export const btnInk = `${btnBase} bg-foreground text-background focus-visible:outline-foreground`;
 
-/** Outlined, for the secondary action in the masthead. */
-export const btnQuiet =
-    "inline-flex min-h-10 items-center rounded border border-rule-on-ink px-4 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-on-ink no-underline transition-colors duration-150 hover:bg-on-ink hover:text-ink-panel focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-on-ink motion-reduce:transition-none";
+/** Solid paper on the black field. */
+export const btnPaper = `${btnBase} bg-on-ink text-ink-panel focus-visible:outline-on-ink`;
 
-/** Two-line store badge. Fixed format so a long store name cannot reflow it,
- *  and a shared min-width so "Download on the" and "Get it on" produce buttons
- *  of equal width rather than a ragged pair. */
-export const btnStore = "min-h-[3.5rem] justify-start text-left sm:min-w-[12.5rem]";
-export const btnStoreCaption =
-    "block text-[0.6rem] font-medium uppercase leading-tight tracking-[0.14em] opacity-65";
-export const btnStoreName = "block text-base leading-snug";
+/** A smaller, outlined control for tools beside the text. */
+export const btnTool = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-control-rule px-5 text-sm font-semibold no-underline transition-colors duration-150 hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} motion-reduce:transition-none`;
 
-/* --- Surfaces ------------------------------------------------------------ */
+export const textLink = `font-semibold underline decoration-1 underline-offset-4 hover:decoration-2 ${focusRing}`;
 
-/** A sheet of paper. Panels are never nested — regions inside one are divided
- *  by hairlines (`divide-y divide-rule`) instead. */
-export const panel = "border border-rule bg-surface";
-export const panelPad = "p-5 sm:p-7 lg:p-8";
-
-/** Masthead / colophon plate. */
-export const plate = "bg-ink-panel text-on-ink";
-
-/** Underline-on-hover nav link for the ink plate. */
-export const plateLink =
-    "relative inline-block text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-on-ink-muted no-underline transition-colors duration-150 hover:text-on-ink focus-visible:text-on-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-ink after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none";
+export const navLink = `inline-flex min-h-11 items-center text-[0.95rem] font-medium no-underline underline-offset-[6px] hover:underline ${focusRing}`;
