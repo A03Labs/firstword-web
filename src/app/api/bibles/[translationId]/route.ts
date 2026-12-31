@@ -16,6 +16,7 @@ import {
 } from "@/lib/bible/http";
 import { resolveTranslation } from "@/lib/bible/resolve";
 import { readIndex } from "@/lib/bible/store";
+import { chapterCount } from "@/lib/bible/translations";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export async function GET(request: Request, { params }: Context) {
                     book: book.number,
                     name: book.name,
                     testament: book.testament,
-                    chapters: Array.from({ length: book.chapters }, (_, offset) => ({
+                    chapters: Array.from({ length: chapterCount(translation, book) }, (_, offset) => ({
                         chapter: offset + 1,
                         verseCount: index.chapters[String(book.number)]?.[String(offset + 1)] ?? 0,
                     })),

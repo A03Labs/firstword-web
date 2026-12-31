@@ -10,7 +10,7 @@ import { SAMPLE_REFERENCE, TranslationList } from "../components/translation-lis
 export const metadata = pageMetadata({
     title: "Bible Translations",
     description:
-        "Read the Gen Z and Nigerian Pidgin editions of the World English Bible online.",
+        "Read the King James Version, the Gen Z Bible, and the Nigerian Pidgin Bible online.",
     path: "/bibles",
 });
 
@@ -22,15 +22,15 @@ export default function BiblesIndexPage() {
             <main>
                 <PageIntro title="Bible translations">
                     <p>
-                        Two paraphrase editions of the public-domain World English Bible, free to read
-                        in the browser with no account. This is {SAMPLE_REFERENCE} in each.
+                        The King James Version, and the World English Bible reworded in Gen Z English
+                        and Nigerian Pidgin. Free to read in the browser with no account. This is {SAMPLE_REFERENCE} in each.
                     </p>
                 </PageIntro>
 
                 <div className={`${shell} pb-20 sm:pb-28`}>
                     <h2 className="sr-only">Editions</h2>
                     <TranslationList />
-                    <p className="mt-7 max-w-[75ch] text-sm leading-6 text-muted">{ATTRIBUTION}</p>
+                    <p className="mt-7 max-w-[75ch] text-sm leading-6 text-muted">{ATTRIBUTION} The King James Version is a separate public-domain text, shown unaltered.</p>
                 </div>
             </main>
 

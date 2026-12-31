@@ -82,17 +82,19 @@ export default async function TranslationPage({ params }: Params) {
 
                 <div className={`${shell} grid gap-14 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20`}>
                     <div className="grid content-start gap-14">
-                        <section>
-                            <h2 className={displayMd}>This is an automated paraphrase</h2>
-                            <p className="mt-4 max-w-[60ch] leading-7">
-                                The wording is generated, not independently translated. It needs
-                                editorial and theological review before it is published or preached
-                                from, and it is not a critical text.
-                            </p>
-                            <p className="mt-4 max-w-[60ch] text-sm leading-6 text-muted">
-                                {ATTRIBUTION}
-                            </p>
-                        </section>
+                        {translation.paraphrase ? (
+                            <section>
+                                <h2 className={displayMd}>This is an automated paraphrase</h2>
+                                <p className="mt-4 max-w-[60ch] leading-7">
+                                    The wording is generated, not independently translated. It needs
+                                    editorial and theological review before it is published or preached
+                                    from, and it is not a critical text.
+                                </p>
+                                <p className="mt-4 max-w-[60ch] text-sm leading-6 text-muted">
+                                    {ATTRIBUTION}
+                                </p>
+                            </section>
+                        ) : null}
 
                         <section>
                             <h2 className={displayMd}>Use it in your own app</h2>

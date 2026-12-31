@@ -14,9 +14,9 @@ function download(translationId: string) {
 }
 
 describe("GET /api/bibles/:translationId/download", () => {
-    it.each(TRANSLATIONS.map((translation) => [translation.id, translation.downloadFilename]))(
+    it.each(TRANSLATIONS.map((translation) => [translation.id, translation.downloadFilename, translation.verseCount] as const))(
         "serves the complete %s file as an attachment named %s",
-        async (translationId, filename) => {
+        async (translationId, filename, verseCount) => {
             const response = await download(translationId);
 
             expect(response.status).toBe(200);
@@ -28,7 +28,7 @@ describe("GET /api/bibles/:translationId/download", () => {
 
             const body = await json<SourceVerse[]>(response);
             expect(Array.isArray(body)).toBe(true);
-            expect(body).toHaveLength(31105);
+            expect(body).toHaveLength(verseCount);
 
             // The original flat shape: four keys, no wrapper object.
             expect(Object.keys(body[0]).sort()).toEqual(["book", "chapter", "text", "verse"]);

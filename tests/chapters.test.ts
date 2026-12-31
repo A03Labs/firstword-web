@@ -44,8 +44,8 @@ describe("GET /api/bibles/:translationId/:book/:chapter", () => {
         );
     });
 
-    it("returns John 3 for both translations", async () => {
-        for (const translationId of ["GENZ", "PIDGIN"]) {
+    it("returns John 3 for every translation", async () => {
+        for (const translationId of ["GENZ", "PIDGIN", "KJV"]) {
             const response = await chapter(translationId, "43", "3");
 
             expect(response.status).toBe(200);
@@ -57,7 +57,18 @@ describe("GET /api/bibles/:translationId/:book/:chapter", () => {
         }
     });
 
-    it("gives the two translations different wording for the same reference", async () => {
+    it("serves the KJV text as printed, ending Esther at 10:3", async () => {
+        const john = await json<ChapterBody>(await chapter("KJV", "43", "3"));
+        expect(john.verses[15].text).toBe(
+            "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+        );
+
+        // The Greek additions some sources append belong to the Apocrypha.
+        const esther = await json<ChapterBody>(await chapter("KJV", "17", "10"));
+        expect(esther.verses).toHaveLength(3);
+    });
+
+    it("gives the two paraphrases different wording for the same reference", async () => {
         const genz = await json<ChapterBody>(await chapter("GENZ", "43", "3"));
         const pidgin = await json<ChapterBody>(await chapter("PIDGIN", "43", "3"));
 

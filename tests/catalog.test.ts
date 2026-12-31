@@ -17,7 +17,7 @@ type Catalog = {
 };
 
 describe("GET /api/bibles", () => {
-    it("returns both translations in the documented shape", async () => {
+    it("returns every translation in the documented shape", async () => {
         const response = await getCatalog(get("/api/bibles"));
 
         expect(response.status).toBe(200);
@@ -41,6 +41,14 @@ describe("GET /api/bibles", () => {
                     direction: "ltr",
                     source: "World English Bible",
                     verseCount: 31105,
+                },
+                {
+                    id: "KJV",
+                    name: "King James Version",
+                    language: "English",
+                    direction: "ltr",
+                    source: "King James Version",
+                    verseCount: 31102,
                 },
             ],
         });
@@ -114,15 +122,15 @@ describe("GET /api/bibles/:translationId", () => {
 
     it("404s for a translation it does not host", async () => {
         const response = await getTranslationRoute(
-            get("/api/bibles/KJV"),
-            context({ translationId: "KJV" }),
+            get("/api/bibles/NIV"),
+            context({ translationId: "NIV" }),
         );
 
         expect(response.status).toBe(404);
         expect(await json(response)).toEqual({
             error: {
                 code: "UNKNOWN_TRANSLATION",
-                message: "Unknown translation. Available translations: GENZ, PIDGIN.",
+                message: "Unknown translation. Available translations: GENZ, PIDGIN, KJV.",
             },
         });
     });

@@ -40,19 +40,21 @@ Tailwind utilities provide the styling; shared font and theme tokens live in
 
 ## Bible translations
 
-Two paraphrase editions of the public-domain World English Bible are hosted here, as a
+The King James Version and two paraphrase editions of the public-domain World English
+Bible are hosted here, as a
 JSON API, as complete downloads, and as an online reader.
 
 > Based on the World English Bible (WEB), a public-domain Bible translation. Gen Z and
 > Nigerian Pidgin wording is an automated paraphrase and should receive editorial and
 > theological review before publication.
 
-Neither edition is an independently translated critical text.
+Neither paraphrase is an independently translated critical text.
 
 | ID       | Name                  | Language        | Verses | Pages            |
 | -------- | --------------------- | --------------- | ------ | ---------------- |
 | `GENZ`   | Gen Z Bible           | English         | 31,105 | `/bibles/genz`   |
 | `PIDGIN` | Nigerian Pidgin Bible | Nigerian Pidgin | 31,105 | `/bibles/pidgin` |
+| `KJV`    | King James Version    | English         | 31,102 | `/bibles/kjv`    |
 
 ### Endpoints
 
@@ -88,7 +90,7 @@ data/bibles/PIDGIN/full.json
 
 ```
 data/bibles/<ID>/index.json
-data/bibles/<ID>/chapters/<book>/<chapter>.json    # 1,190 files per translation
+data/bibles/<ID>/chapters/<book>/<chapter>.json    # one file per chapter
 ```
 
 Those outputs are generated and gitignored. The script runs automatically as `prebuild`,

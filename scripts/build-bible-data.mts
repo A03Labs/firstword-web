@@ -5,7 +5,7 @@
  *
  *     npm run build:bible-data
  *
- * Input   data/bibles/<ID>/full.json   flat array of 31,105 verses (committed)
+ * Input   data/bibles/<ID>/full.json   flat array of every verse (committed)
  * Output  data/bibles/<ID>/index.json  verse counts per chapter
  *         data/bibles/<ID>/chapters/<book>/<chapter>.json
  *
@@ -26,7 +26,7 @@ import path from "node:path";
 import process from "node:process";
 
 import { BOOKS, BOOK_COUNT, formatReference } from "../src/lib/bible/books.ts";
-import { TRANSLATIONS, type Translation } from "../src/lib/bible/translations.ts";
+import { chapterCount, TRANSLATIONS, type Translation } from "../src/lib/bible/translations.ts";
 
 type SourceVerse = { book: number; chapter: number; verse: number; text: string };
 
@@ -110,13 +110,14 @@ function assertCanonShape(translation: Translation, byBook: Map<number, Map<numb
     for (const book of BOOKS) {
         const chapters = byBook.get(book.number);
         if (!chapters) fail(`${translation.id} is missing ${book.name}.`);
-        if (chapters.size !== book.chapters) {
+        const expected = chapterCount(translation, book);
+        if (chapters.size !== expected) {
             fail(
                 `${translation.id} has ${chapters.size} chapters in ${book.name}, but ` +
-                    `src/lib/bible/books.ts declares ${book.chapters}.`,
+                    `the registry declares ${expected}.`,
             );
         }
-        for (let chapter = 1; chapter <= book.chapters; chapter += 1) {
+        for (let chapter = 1; chapter <= expected; chapter += 1) {
             if (!chapters.has(chapter)) {
                 fail(`${translation.id} is missing ${formatReference(book.number, chapter)}.`);
             }
@@ -145,7 +146,7 @@ async function generate(translation: Translation) {
         await mkdir(bookDir, { recursive: true });
 
         const bookIndex: Record<string, number> = {};
-        for (let chapter = 1; chapter <= book.chapters; chapter += 1) {
+        for (let chapter = 1; chapter <= chapterCount(translation, book); chapter += 1) {
             const entries = chapters
                 .get(chapter)!
                 .slice()

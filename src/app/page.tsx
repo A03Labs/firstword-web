@@ -18,7 +18,7 @@ async function heroEditions(): Promise<Edition[]> {
             );
             return {
                 id: translation.id,
-                name: translation.name,
+                name: translation.shortName,
                 verses: verses.filter((verse) => verse !== null),
             };
         }),
@@ -71,15 +71,15 @@ export default async function Home() {
                 </section>
 
                 <section className={`${shell} pb-16 sm:pb-24 lg:pb-28`}>
-                    <h2 className={`${displayLg} max-w-[17ch]`}>Hear it the way you talk.</h2>
+                    <h2 className={`${displayLg} max-w-[17ch]`}>Read it the way you talk.</h2>
                     <p className={`${lede} mt-6 max-w-[54ch]`}>
-                        Two editions are free to read here in your browser, with no account. This is{" "}
+                        Every edition is free to read here in your browser, with no account. This is{" "}
                         {SAMPLE_REFERENCE} in each.
                     </p>
                     <div className="mt-12">
                         <TranslationList />
                     </div>
-                    <p className="mt-7 max-w-[75ch] text-sm leading-6 text-muted">{ATTRIBUTION}</p>
+                    <p className="mt-7 max-w-[75ch] text-sm leading-6 text-muted">{ATTRIBUTION} The King James Version is a separate public-domain text, shown unaltered.</p>
                 </section>
 
                 <section className="bg-ink-panel text-on-ink">

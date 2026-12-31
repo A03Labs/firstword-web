@@ -8,6 +8,7 @@ import { btnTool, displayXl, label, textLink } from "../components/styles";
 import { plainVerse, VerseText } from "../components/verse-text";
 import { BOOKS, formatReference, getBook } from "@/lib/bible/books";
 import {
+    chapterCount,
     getTranslation,
     isTranslationId,
     PARAPHRASE_WARNING,
@@ -35,6 +36,13 @@ function parseInteger(raw: string | null): number | undefined {
     return Number(raw);
 }
 
+/** Zero when the book does not exist, so callers can treat it as "no chapters". */
+function chaptersIn(translationId: TranslationId, bookNumber: number): number {
+    const translation = getTranslation(translationId);
+    const book = getBook(bookNumber);
+    return translation && book ? chapterCount(translation, book) : 0;
+}
+
 /**
  * Reads a reference out of the query string, falling back a field at a time so a
  * hand-edited or truncated URL still lands somewhere readable rather than on an
@@ -50,9 +58,9 @@ function readReference(params: URLSearchParams): Reference {
     const safeBook = book !== undefined && getBook(book) ? book : DEFAULT_REFERENCE.book;
 
     const chapter = parseInteger(params.get("chapter"));
-    const chapterCount = getBook(safeBook)?.chapters ?? 1;
     const safeChapter =
-        chapter !== undefined && chapter <= chapterCount ? chapter : DEFAULT_REFERENCE.chapter;
+        chapter !== undefined && chapter <= chaptersIn(translationId, safeBook)
+            ? chapter : DEFAULT_REFERENCE.chapter;
 
     return { translationId, book: safeBook, chapter: safeChapter };
 }
@@ -66,13 +74,12 @@ function previousChapter(reference: Reference): Reference | null {
     if (reference.chapter > 1) return { ...reference, chapter: reference.chapter - 1 };
     const previousBook = getBook(reference.book - 1);
     if (!previousBook) return null;
-    return { ...reference, book: previousBook.number, chapter: previousBook.chapters };
+    return { ...reference, book: previousBook.number, chapter: chaptersIn(reference.translationId, previousBook.number) };
 }
 
 /** The chapter after this one, crossing into the next book. `null` at Revelation 22. */
 function nextChapter(reference: Reference): Reference | null {
-    const book = getBook(reference.book);
-    if (book && reference.chapter < book.chapters) {
+    if (reference.chapter < chaptersIn(reference.translationId, reference.book)) {
         return { ...reference, chapter: reference.chapter + 1 };
     }
     const following = getBook(reference.book + 1);
@@ -270,7 +277,6 @@ export function BibleReader() {
 
     const previous = previousChapter(reference);
     const next = nextChapter(reference);
-    const chapterCount = bookEntry?.chapters ?? 1;
 
     return (
         <div>
@@ -330,7 +336,7 @@ export function BibleReader() {
                             goTo({ ...reference, chapter: Number(event.target.value) })
                         }
                     >
-                        {Array.from({ length: chapterCount }, (_, index) => index + 1).map(
+                        {Array.from({ length: chaptersIn(translationId, book) }, (_, index) => index + 1).map(
                             (option) => (
                                 <option key={option} value={option}>
                                     {option}
@@ -431,7 +437,7 @@ export function BibleReader() {
             </nav>
 
             <p className="mt-8 text-sm leading-6 text-muted">
-                {PARAPHRASE_WARNING}{" "}
+                {translation?.paraphrase ? `${PARAPHRASE_WARNING} ` : null}
                 <Link
                     className={`${textLink} text-foreground`}
                     href={`/bibles/${translation?.slug ?? ""}`}

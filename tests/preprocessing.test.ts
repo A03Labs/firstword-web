@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { BOOKS } from "@/lib/bible/books";
 import { chapterFilePath, fullFilePath, indexFilePath } from "@/lib/bible/paths";
-import { TRANSLATIONS, type Translation } from "@/lib/bible/translations";
+import { chapterCount, TRANSLATIONS, type Translation } from "@/lib/bible/translations";
 import type { ChapterPayload, TranslationIndex } from "@/lib/bible/store";
 
 type SourceVerse = { book: number; chapter: number; verse: number; text: string };
@@ -17,7 +17,7 @@ async function readJson<T>(file: string): Promise<T> {
 async function readAllChapters(translation: Translation): Promise<ChapterPayload[]> {
     const files: Promise<ChapterPayload>[] = [];
     for (const book of BOOKS) {
-        for (let chapter = 1; chapter <= book.chapters; chapter += 1) {
+        for (let chapter = 1; chapter <= chapterCount(translation, book); chapter += 1) {
             files.push(readJson<ChapterPayload>(chapterFilePath(translation, book.number, chapter)));
         }
     }
@@ -27,7 +27,7 @@ async function readAllChapters(translation: Translation): Promise<ChapterPayload
 describe.each(TRANSLATIONS.map((translation) => [translation.id, translation] as const))(
     "preprocessing of %s",
     (_id, translation) => {
-        it("preserves all 31,105 references, uniquely and with identical text", async () => {
+        it("preserves every reference, uniquely and with identical text", async () => {
             const source = await readJson<SourceVerse[]>(fullFilePath(translation));
             expect(source).toHaveLength(translation.verseCount);
 
@@ -62,7 +62,7 @@ describe.each(TRANSLATIONS.map((translation) => [translation.id, translation] as
         it("emits one file per canonical chapter, in verse order", async () => {
             const chapters = await readAllChapters(translation);
 
-            expect(chapters).toHaveLength(1190);
+            expect(chapters).toHaveLength(1039 + translation.psalmCount);
 
             for (const payload of chapters) {
                 expect(payload.translationId).toBe(translation.id);
@@ -85,8 +85,8 @@ describe.each(TRANSLATIONS.map((translation) => [translation.id, translation] as
             let total = 0;
             for (const book of BOOKS) {
                 const counts = index.chapters[String(book.number)];
-                expect(Object.keys(counts)).toHaveLength(book.chapters);
-                for (let chapter = 1; chapter <= book.chapters; chapter += 1) {
+                expect(Object.keys(counts)).toHaveLength(chapterCount(translation, book));
+                for (let chapter = 1; chapter <= chapterCount(translation, book); chapter += 1) {
                     const count = counts[String(chapter)];
                     expect(count).toBeGreaterThan(0);
                     total += count;
@@ -114,12 +114,14 @@ describe("the canon table used by the reader", () => {
         for (const translation of TRANSLATIONS) {
             const index = await readJson<TranslationIndex>(indexFilePath(translation));
             for (const book of BOOKS) {
-                expect(Object.keys(index.chapters[String(book.number)]).length).toBe(book.chapters);
+                expect(Object.keys(index.chapters[String(book.number)]).length).toBe(
+                    chapterCount(translation, book),
+                );
             }
         }
     });
 
-    it("covers 66 books and 1,190 chapters", () => {
+    it("covers 66 books and, with Psalm 151, 1,190 chapters", () => {
         expect(BOOKS).toHaveLength(66);
         expect(BOOKS.reduce((sum, book) => sum + book.chapters, 0)).toBe(1190);
     });

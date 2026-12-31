@@ -9,7 +9,7 @@
 import { BOOK_COUNT } from "./books";
 import { jsonError } from "./http";
 import { getTranslation, TRANSLATION_IDS, type Translation } from "./translations";
-import { chapterExistsInCanon, parseBookNumber, parsePositiveInt } from "./validate";
+import { chapterExists, parseBookNumber, parsePositiveInt } from "./validate";
 
 export type Resolution<T> = { ok: true; value: T } | { ok: false; response: Response };
 
@@ -18,7 +18,7 @@ function fail<T>(response: Response): Resolution<T> {
 }
 
 /**
- * An unknown translation is a 404 rather than a 400: `/api/bibles/KJV` is a
+ * An unknown translation is a 404 rather than a 400: `/api/bibles/NIV` is a
  * well-formed request for a translation this API does not host.
  */
 export function resolveTranslation(
@@ -73,7 +73,7 @@ export function resolveChapterReference(
 
     // A chapter outside the canon can be refused from the static book table,
     // without a filesystem read.
-    if (!chapterExistsInCanon(book, chapter)) {
+    if (!chapterExists(translation.value, book, chapter)) {
         return fail(
             jsonError(
                 request,

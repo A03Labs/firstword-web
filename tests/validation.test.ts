@@ -20,8 +20,19 @@ function verse(translationId: string, book: string, chapterNumber: string, verse
     );
 }
 
+describe("Psalm 151", () => {
+    it("exists in the World English Bible editions but not in the KJV", async () => {
+        expect((await chapter("GENZ", "19", "151")).status).toBe(200);
+        expect((await chapter("KJV", "19", "150")).status).toBe(200);
+
+        const response = await chapter("KJV", "19", "151");
+        expect(response.status).toBe(404);
+        expect((await json<ErrorBody>(response)).error.code).toBe("CHAPTER_NOT_FOUND");
+    });
+});
+
 describe("translation validation", () => {
-    it.each(["KJV", "genz", "Genz", "", "GENZ "])("404s on translation %o", async (id) => {
+    it.each(["NIV", "genz", "Genz", "", "GENZ "])("404s on translation %o", async (id) => {
         const response = await chapter(id, "1", "1");
 
         expect(response.status).toBe(404);

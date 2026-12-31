@@ -8,6 +8,7 @@
  */
 
 import { BOOK_COUNT, getBook } from "./books";
+import { chapterCount, type Translation } from "./translations";
 
 /**
  * Parse a route segment as a positive integer.
@@ -31,10 +32,14 @@ export function parseBookNumber(raw: string): number | undefined {
 }
 
 /**
- * Whether a chapter can exist at all, from the static canon table — lets an
+ * Whether a chapter exists in a translation, from the static tables — lets an
  * out-of-range chapter 404 without touching the filesystem.
  */
-export function chapterExistsInCanon(book: number, chapter: number): boolean {
+export function chapterExists(
+    translation: Translation,
+    book: number,
+    chapter: number,
+): boolean {
     const entry = getBook(book);
-    return entry !== undefined && chapter >= 1 && chapter <= entry.chapters;
+    return entry !== undefined && chapter >= 1 && chapter <= chapterCount(translation, entry);
 }

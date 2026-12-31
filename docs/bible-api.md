@@ -1,13 +1,14 @@
 # Bible API
 
-A public, unauthenticated JSON API for the two FirstWord paraphrase editions of the
-World English Bible, plus the human-facing translation pages and online reader.
+A public, unauthenticated JSON API for the King James Version and the two FirstWord
+paraphrase editions of the World English Bible, plus the human-facing translation pages and online reader.
 
 > Based on the World English Bible (WEB), a public-domain Bible translation. Gen Z and
 > Nigerian Pidgin wording is an automated paraphrase and should receive editorial and
 > theological review before publication.
 
-Neither edition is an independently translated critical text.
+Neither paraphrase is an independently translated critical text. The King James Version
+is the public-domain text, unaltered, and needs no such caveat.
 
 ## Translations
 
@@ -15,8 +16,11 @@ Neither edition is an independently translated critical text.
 | -------- | --------------------- | --------------- | ------------------- | ------ | ---------------- |
 | `GENZ`   | Gen Z Bible           | English         | World English Bible | 31,105 | `/bibles/genz`   |
 | `PIDGIN` | Nigerian Pidgin Bible | Nigerian Pidgin | World English Bible | 31,105 | `/bibles/pidgin` |
+| `KJV`    | King James Version    | English         | King James Version  | 31,102 | `/bibles/kjv`    |
 
-The two IDs are stable and case-sensitive. `genz` is **not** accepted as an alias — a
+The KJV has 150 Psalms. The World English Bible editions also carry Psalm 151.
+
+The IDs are stable and case-sensitive. `genz` is **not** accepted as an alias — a
 second accepted spelling would become a second cache key and a second thing to keep
 working forever.
 
@@ -25,6 +29,7 @@ working forever.
 ```
 data/bibles/GENZ/full.json      # committed source: flat array of 31,105 verses
 data/bibles/PIDGIN/full.json    # committed source
+data/bibles/KJV/full.json       # committed source: 31,102 verses, no Apocrypha
 ```
 
 Each file is the flat format the API's download endpoint serves back byte-for-byte:
@@ -36,8 +41,8 @@ Each file is the flat format the API's download endpoint serves back byte-for-by
 `book` is 1–66 in canonical Protestant order (Genesis = 1, John = 43, Revelation = 66).
 
 To replace a translation's text, overwrite its `full.json` and regenerate. The
-generator refuses to write anything if the new file is not 31,105 unique references
-spread over the canonical 66 books and 1,190 chapters, so a truncated or misordered
+generator refuses to write anything if the new file does not match the verse count
+in `translations.ts`, spread over the canonical 66 books and their chapters, so a truncated or misordered
 drop-in fails the build instead of reaching production.
 
 ## How to regenerate the chapter files
@@ -50,7 +55,7 @@ This reads each `full.json` and writes:
 
 ```
 data/bibles/<ID>/index.json                    # verse count per chapter (~12 KB)
-data/bibles/<ID>/chapters/<book>/<chapter>.json  # 1,190 files per translation
+data/bibles/<ID>/chapters/<book>/<chapter>.json  # one file per chapter
 ```
 
 Both outputs are generated, are listed in `.gitignore`, and are rebuilt from scratch on
@@ -93,6 +98,14 @@ The catalog.
       "direction": "ltr",
       "source": "World English Bible",
       "verseCount": 31105
+    },
+    {
+      "id": "KJV",
+      "name": "King James Version",
+      "language": "English",
+      "direction": "ltr",
+      "source": "King James Version",
+      "verseCount": 31102
     }
   ]
 }
@@ -167,7 +180,7 @@ Content-Disposition: attachment; filename="genz-bible.json"
 
 | Parameter       | Accepted                                                   |
 | --------------- | ---------------------------------------------------------- |
-| `translationId` | exactly `GENZ` or `PIDGIN`                                 |
+| `translationId` | exactly `GENZ`, `PIDGIN`, or `KJV`                         |
 | `book`          | integer 1–66, no leading zeros, no sign, no decimal point   |
 | `chapter`       | positive integer, must exist in that book                   |
 | `verse`         | positive integer, must exist in that chapter                |
@@ -396,9 +409,10 @@ curl -s "$BASE/api/bibles/..%2F..%2Fetc%2Fpasswd/download"
 
 | Route             | What it is                                                              |
 | ----------------- | ----------------------------------------------------------------------- |
-| `/bibles`         | Both translations, with links to the detail pages and the reader.       |
+| `/bibles`         | Every translation, with links to the detail pages and the reader.       |
 | `/bibles/genz`    | Gen Z Bible: facts, paraphrase warning, attribution, **Read online**.   |
 | `/bibles/pidgin`  | Same, for the Nigerian Pidgin Bible.                                    |
+| `/bibles/kjv`     | Same, for the King James Version, without the paraphrase warning.       |
 | `/read`           | Online reader.                                                          |
 
 The reader keeps its reference in the query string (`/read?translation=GENZ&book=43&chapter=3`),
@@ -417,8 +431,8 @@ npm test
 `pretest` regenerates the chapter files first. The route handlers are plain
 `(Request, { params })` functions on the Web Fetch API, so the tests call them directly —
 no server, no listener. 128 tests across eight files cover the catalog, Genesis 1, John 3
-in both translations, single verses, both complete downloads, the `Content-Type` and
+in every translation, single verses, the complete downloads, the `Content-Type` and
 `Content-Disposition` headers, unknown translations, malformed and out-of-range
 book/chapter/verse values, traversal attempts, CORS and preflight behaviour, the method
-surface, cache and compression headers, and that all 31,105 references survive
+surface, cache and compression headers, and that every reference survives
 preprocessing with identical text.

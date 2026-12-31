@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
     // No path: the chapter being shared is in the query string.
     title: "Read the Bible online",
     description:
-        "Read the Gen Z and Nigerian Pidgin editions of the World English Bible online, chapter by chapter.",
+        "Read the King James Version, the Gen Z Bible, and the Nigerian Pidgin Bible online, chapter by chapter.",
 });
 
 export default function ReadPage() {

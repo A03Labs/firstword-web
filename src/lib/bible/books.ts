@@ -1,6 +1,7 @@
 /**
  * The 66-book Protestant canon, in canonical order, as used by the World
- * English Bible and therefore by both paraphrases.
+ * English Bible and the paraphrases made from it. Psalms is the one book whose
+ * length varies by translation; see `chapterCount` in `translations.ts`.
  *
  * `chapters` is static on purpose: the reader's book/chapter pickers need it
  * before any request is made, and the build script asserts these counts against
