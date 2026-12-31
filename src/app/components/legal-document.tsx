@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { formatLastUpdated } from "@/lib/legal/documents";
 import { sectionAnchor, type Block, type Inline, type LegalDocument } from "@/lib/legal/types";
+import { pageMetadata } from "@/lib/page-metadata";
 
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -24,7 +25,8 @@ const prose = [
 ].join(" ");
 
 export function legalMetadata(document: LegalDocument): Metadata {
-    return { title: document.title, description: document.description };
+    const { title, description, path } = document;
+    return pageMetadata({ title, description, path });
 }
 
 function InlineContent({ inline }: { inline: Inline }) {

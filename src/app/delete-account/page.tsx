@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CONTACT_EMAIL, SiteFooter } from "../components/site-footer";
@@ -14,11 +13,13 @@ import {
     panelPad,
     shell,
 } from "../components/styles";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Delete Account",
     description: "Delete your FirstWord account and associated data from inside the app.",
-};
+    path: "/delete-account",
+});
 
 const deletionSubject = "FirstWord Account Deletion Request";
 const deletionHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(deletionSubject)}`;

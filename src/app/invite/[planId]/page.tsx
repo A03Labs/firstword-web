@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getInvitedPlan } from "@/lib/invites/plans";
+import { pageMetadata } from "@/lib/page-metadata";
 
 import { Invitation } from "../../components/invitation";
 
@@ -14,19 +15,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const description = plan?.description ?? "A friend invited you to read with them on FirstWord.";
 
     return {
-        title,
-        description,
+        ...pageMetadata({ title, description, path: `/invite/${encodeURIComponent(planId)}` }),
         robots: { index: false },
-        // The image is named again because this replaces the layout's whole `openGraph`.
-        openGraph: {
-            title,
-            description,
-            url: `/invite/${planId}`,
-            siteName: "FirstWord",
-            type: "website",
-            images: "/opengraph-image.png",
-        },
-        twitter: { card: "summary_large_image", title, description, images: "/twitter-image.png" },
     };
 }
 

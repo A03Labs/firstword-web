@@ -20,6 +20,7 @@ import {
     getTranslationBySlug,
     TRANSLATIONS,
 } from "@/lib/bible/translations";
+import { pageMetadata } from "@/lib/page-metadata";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -33,10 +34,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const translation = getTranslationBySlug((await params).slug);
     if (!translation) return {};
-    return {
+    return pageMetadata({
         title: translation.name,
         description: `${translation.blurb} Read all ${translation.verseCount.toLocaleString("en-US")} verses online.`,
-    };
+        path: `/bibles/${translation.slug}`,
+    });
 }
 
 /** Rendered as a definition list so the facts read the same to a screen reader. */

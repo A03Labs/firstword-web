@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SiteFooter } from "../components/site-footer";
@@ -15,12 +14,14 @@ import {
     shell,
 } from "../components/styles";
 import { ATTRIBUTION, TRANSLATIONS } from "@/lib/bible/translations";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Bible Translations",
     description:
         "Read the Gen Z and Nigerian Pidgin editions of the World English Bible online.",
-};
+    path: "/bibles",
+});
 
 export default function BiblesIndexPage() {
     return (

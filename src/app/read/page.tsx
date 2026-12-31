@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { displayLg, eyebrowOnInk, ledeOnInk, panel, shell } from "../components/styles";
 import { ATTRIBUTION } from "@/lib/bible/translations";
+import { pageMetadata } from "@/lib/page-metadata";
 import { BibleReader } from "./reader";
 
-export const metadata: Metadata = {
-    title: "Read",
+export const metadata = pageMetadata({
+    // No path: the chapter being shared is in the query string.
+    title: "Read the Bible online",
     description:
         "Read the Gen Z and Nigerian Pidgin editions of the World English Bible online, chapter by chapter.",
-};
+});
 
 export default function ReadPage() {
     return (
