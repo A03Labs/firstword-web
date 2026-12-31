@@ -61,7 +61,7 @@ function StoreBadge({
 }) {
     return (
         <a
-            className={`${tone === "paper" ? btnPaper : btnInk} justify-start text-left sm:min-w-[12rem]`}
+            className={`${tone === "paper" ? btnPaper : btnInk} text-left sm:min-w-[12rem]`}
             href={href}
             target="_blank"
             rel="noreferrer"
