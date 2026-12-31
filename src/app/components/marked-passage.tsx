@@ -52,7 +52,7 @@ export function MarkedPassage({ reference, editions }: { reference: string; edit
     return (
         <div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <h2 className="text-lg font-semibold tracking-[-0.02em]">{reference}</h2>
+                <h3 className="text-lg font-semibold tracking-[-0.02em]">{reference}</h3>
                 <div className="-ml-3 flex sm:ml-0" role="group" aria-label="Translation">
                     {editions.map(({ id, name }) => (
                         <button

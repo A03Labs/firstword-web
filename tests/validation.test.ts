@@ -103,7 +103,7 @@ describe("verse validation", () => {
 describe("error envelope", () => {
     it("uses one shape for every failure and leaks nothing internal", async () => {
         const responses = await Promise.all([
-            chapter("KJV", "1", "1"),
+            chapter("NIV", "1", "1"),
             chapter("GENZ", "0", "1"),
             chapter("GENZ", "1", "0"),
             chapter("GENZ", "1", "51"),

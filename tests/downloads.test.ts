@@ -66,7 +66,7 @@ describe("GET /api/bibles/:translationId/download", () => {
     });
 
     it("404s for an unknown translation without a Content-Disposition", async () => {
-        const response = await download("KJV");
+        const response = await download("NIV");
 
         expect(response.status).toBe(404);
         expect(response.headers.get("content-disposition")).toBeNull();
