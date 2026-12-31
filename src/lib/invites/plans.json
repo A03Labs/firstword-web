@@ -1,0 +1,730 @@
+{
+    "gospel-of-john": {
+        "title": "Gospel of John",
+        "description": "Discover who Jesus is through the Gospel of John."
+    },
+    "life-of-jesus": {
+        "title": "Life of Jesus",
+        "description": "A 30-day journey through the birth, ministry, teachings, death, and resurrection of Jesus."
+    },
+    "foundations-of-christianity": {
+        "title": "Foundations of Christianity",
+        "description": "Build a foundation around faith, salvation, Scripture, prayer, and following Jesus."
+    },
+    "start-with-god": {
+        "title": "Start With God",
+        "description": "A simple seven-day introduction to seeking God through Scripture."
+    },
+    "know-jesus": {
+        "title": "Know Jesus",
+        "description": "Meet Jesus through key passages about his identity, teachings, sacrifice, and resurrection."
+    },
+    "new-testament-90-days": {
+        "title": "New Testament in 90 Days",
+        "description": "Read the New Testament in a focused 90-day journey."
+    },
+    "new-testament-6-months": {
+        "title": "New Testament in 6 Months",
+        "description": "A relaxed six-month journey through the New Testament."
+    },
+    "old-testament-one-year": {
+        "title": "Old Testament in One Year",
+        "description": "Read through the Old Testament over one year."
+    },
+    "old-testament-6-months": {
+        "title": "Old Testament in 6 Months",
+        "description": "A focused six-month journey through the Old Testament."
+    },
+    "bible-in-one-year": {
+        "title": "Bible in One Year",
+        "description": "Read through the whole Bible in a year with a balanced daily rhythm."
+    },
+    "pentateuch-90-days": {
+        "title": "Pentateuch in 90 Days",
+        "description": "Read Genesis through Deuteronomy."
+    },
+    "historical-books-120-days": {
+        "title": "Historical Books in 120 Days",
+        "description": "Follow Israel's story from Joshua through Esther."
+    },
+    "wisdom-books-60-days": {
+        "title": "Wisdom Books in 60 Days",
+        "description": "Explore Job, Psalms, Proverbs, Ecclesiastes, and Song of Solomon."
+    },
+    "major-prophets-90-days": {
+        "title": "Major Prophets in 90 Days",
+        "description": "Read Isaiah, Jeremiah, Lamentations, Ezekiel, and Daniel."
+    },
+    "minor-prophets-30-days": {
+        "title": "Minor Prophets in 30 Days",
+        "description": "Journey through the twelve Minor Prophets."
+    },
+    "gospels-in-30-days": {
+        "title": "Gospels in 30 Days",
+        "description": "Walk through the four Gospels in one month."
+    },
+    "acts-in-30-days": {
+        "title": "Acts in 30 Days",
+        "description": "Follow the growth and mission of the early church."
+    },
+    "pauls-letters-60-days": {
+        "title": "Paul's Letters in 60 Days",
+        "description": "Explore Paul's letters in a structured 60-day journey."
+    },
+    "genesis-30-days": {
+        "title": "Genesis in 30 Days",
+        "description": "Read Genesis in 30 days."
+    },
+    "exodus-40-days": {
+        "title": "Exodus in 40 Days",
+        "description": "Read Exodus in 40 days."
+    },
+    "psalms-30-days": {
+        "title": "Psalms in 30 Days",
+        "description": "Read Psalms in 30 days."
+    },
+    "psalms-90-days": {
+        "title": "Psalms in 90 Days",
+        "description": "Read Psalms in 90 days."
+    },
+    "proverbs-31-days": {
+        "title": "Proverbs in 31 Days",
+        "description": "Read Proverbs in 31 days."
+    },
+    "isaiah-60-days": {
+        "title": "Isaiah in 60 Days",
+        "description": "Read Isaiah in 60 days."
+    },
+    "jeremiah-90-days": {
+        "title": "Jeremiah in 90 Days",
+        "description": "Read Jeremiah in 90 days."
+    },
+    "matthew-30-days": {
+        "title": "Matthew in 30 Days",
+        "description": "Read Matthew in 30 days."
+    },
+    "mark-14-days": {
+        "title": "Mark in 14 Days",
+        "description": "Read Mark in 14 days."
+    },
+    "luke-30-days": {
+        "title": "Luke in 30 Days",
+        "description": "Read Luke in 30 days."
+    },
+    "john-21-days": {
+        "title": "John in 21 Days",
+        "description": "Read John in 21 days."
+    },
+    "romans-14-days": {
+        "title": "Romans in 14 Days",
+        "description": "Read Romans in 14 days."
+    },
+    "james-7-days": {
+        "title": "James in 7 Days",
+        "description": "Read James in 7 days."
+    },
+    "philippians-7-days": {
+        "title": "Philippians in 7 Days",
+        "description": "Read Philippians in 7 days."
+    },
+    "ruth-4-days": {
+        "title": "Ruth in 4 Days",
+        "description": "Read Ruth in 4 days."
+    },
+    "esther-10-days": {
+        "title": "Esther in 10 Days",
+        "description": "Read Esther in 10 days."
+    },
+    "ephesians-7-days": {
+        "title": "Ephesians in 7 Days",
+        "description": "Read Ephesians in 7 days."
+    },
+    "first-peter-7-days": {
+        "title": "1 Peter in 7 Days",
+        "description": "Read 1 Peter in 7 days."
+    },
+    "first-john-10-days": {
+        "title": "1 John in 10 Days",
+        "description": "Read 1 John in 10 days."
+    },
+    "revelation-14-days": {
+        "title": "Revelation in 14 Days",
+        "description": "Read Revelation in 14 days."
+    },
+    "faith": {
+        "title": "Faith",
+        "description": "Grow your trust in God through Scripture."
+    },
+    "love": {
+        "title": "Love",
+        "description": "Learn what biblical love looks like in action."
+    },
+    "fear": {
+        "title": "Fear",
+        "description": "Replace fear with trust in God's presence and promises."
+    },
+    "purpose": {
+        "title": "Purpose",
+        "description": "Explore calling, gifts, service, and a purposeful life."
+    },
+    "forgiveness": {
+        "title": "Forgiveness",
+        "description": "Learn to receive and extend biblical forgiveness."
+    },
+    "prayer": {
+        "title": "Prayer",
+        "description": "Build a consistent prayer life through Scripture."
+    },
+    "leadership": {
+        "title": "Leadership",
+        "description": "Discover leadership through wisdom, courage, character, and service."
+    },
+    "spiritual-growth": {
+        "title": "Spiritual Growth",
+        "description": "Develop habits that lead toward spiritual maturity."
+    },
+    "spiritual-discipline": {
+        "title": "Spiritual Discipline",
+        "description": "Build a disciplined life centered on God."
+    },
+    "peace": {
+        "title": "Peace",
+        "description": "Turn to Scripture for peace and confidence in God."
+    },
+    "hope": {
+        "title": "Hope",
+        "description": "Hold on to biblical hope in every season."
+    },
+    "wisdom": {
+        "title": "Wisdom",
+        "description": "Learn to seek and practice biblical wisdom."
+    },
+    "gratitude": {
+        "title": "Gratitude",
+        "description": "Cultivate a thankful heart."
+    },
+    "humility": {
+        "title": "Humility",
+        "description": "Learn the way of Christlike humility."
+    },
+    "self-control": {
+        "title": "Self-Control",
+        "description": "Grow in discipline and Spirit-empowered self-control."
+    },
+    "courage": {
+        "title": "Courage",
+        "description": "Build courage through stories and promises of Scripture."
+    },
+    "compassion": {
+        "title": "Compassion",
+        "description": "Learn to see and serve people with compassion."
+    },
+    "contentment": {
+        "title": "Contentment",
+        "description": "Learn to find contentment in God rather than circumstances."
+    },
+    "patience": {
+        "title": "Patience",
+        "description": "Learn to wait faithfully and respond patiently."
+    },
+    "kindness": {
+        "title": "Kindness",
+        "description": "Practice biblical kindness toward others."
+    },
+    "integrity": {
+        "title": "Integrity",
+        "description": "Build a life of honesty, faithfulness, and character."
+    },
+    "perseverance": {
+        "title": "Perseverance",
+        "description": "Keep going when faith becomes difficult."
+    },
+    "obedience": {
+        "title": "Obedience",
+        "description": "Explore what it means to hear God's word and live it."
+    },
+    "servanthood": {
+        "title": "Servanthood",
+        "description": "Follow Jesus' example of serving others."
+    },
+    "identity-in-christ": {
+        "title": "Your Identity in Christ",
+        "description": "Ground your identity in what God says about you."
+    },
+    "trusting-god": {
+        "title": "Trusting God",
+        "description": "Learn to surrender uncertainty and trust God's direction."
+    },
+    "finding-direction": {
+        "title": "Finding Direction",
+        "description": "Seek God's wisdom when you don't know what to do."
+    },
+    "waiting-on-god": {
+        "title": "Waiting on God",
+        "description": "Learn to wait with faith, patience, and hope."
+    },
+    "overcoming-temptation": {
+        "title": "Overcoming Temptation",
+        "description": "Study how Scripture calls believers to resist temptation."
+    },
+    "spiritual-warfare": {
+        "title": "Spiritual Warfare",
+        "description": "Stand firm in faith and the armor of God."
+    },
+    "guarding-your-mind": {
+        "title": "Guarding Your Mind",
+        "description": "Learn to protect your thoughts and renew your mind."
+    },
+    "money-and-stewardship": {
+        "title": "Money & Stewardship",
+        "description": "Develop a biblical view of money, work, and possessions."
+    },
+    "generosity": {
+        "title": "Generosity",
+        "description": "Explore the joy and discipline of giving."
+    },
+    "healthy-relationships": {
+        "title": "Healthy Relationships",
+        "description": "Build relationships shaped by love, truth, forgiveness, and unity."
+    },
+    "biblical-friendship": {
+        "title": "Biblical Friendship",
+        "description": "Learn what Scripture teaches about faithful friendship."
+    },
+    "family": {
+        "title": "Family",
+        "description": "Explore biblical principles for family life."
+    },
+    "marriage": {
+        "title": "Marriage",
+        "description": "Study biblical principles for covenant love and marriage."
+    },
+    "dating-with-purpose": {
+        "title": "Dating With Purpose",
+        "description": "Approach relationships with wisdom, holiness, and purpose."
+    },
+    "conflict-resolution": {
+        "title": "Conflict Resolution",
+        "description": "Learn to handle disagreement with wisdom and grace."
+    },
+    "faith-at-work": {
+        "title": "Faith at Work",
+        "description": "Bring biblical integrity, excellence, and service into your work."
+    },
+    "biblical-leadership": {
+        "title": "Biblical Leadership",
+        "description": "Study leadership through character, courage, wisdom, and service."
+    },
+    "dealing-with-failure": {
+        "title": "Dealing With Failure",
+        "description": "Find grace, repentance, restoration, and hope after failure."
+    },
+    "dealing-with-comparison": {
+        "title": "Dealing With Comparison",
+        "description": "Replace comparison with identity, gratitude, and faithfulness."
+    },
+    "when-you-feel-lost": {
+        "title": "When You Feel Lost",
+        "description": "Seek the Shepherd's guidance when you don't know where to go."
+    },
+    "when-youre-afraid": {
+        "title": "When You're Afraid",
+        "description": "Replace fear with faith and confidence in God's presence."
+    },
+    "when-youre-overwhelmed": {
+        "title": "When You're Overwhelmed",
+        "description": "Bring your burdens to God and learn to rest in him."
+    },
+    "when-youre-lonely": {
+        "title": "When You're Lonely",
+        "description": "Remember God's presence and care when you feel alone."
+    },
+    "when-youre-angry": {
+        "title": "When You're Angry",
+        "description": "Learn to respond to anger with wisdom, patience, and grace."
+    },
+    "when-youre-grieving": {
+        "title": "When You're Grieving",
+        "description": "Find biblical comfort and hope in seasons of grief."
+    },
+    "when-youre-discouraged": {
+        "title": "When You're Discouraged",
+        "description": "Turn to God when you feel weary or discouraged."
+    },
+    "when-you-feel-like-giving-up": {
+        "title": "When You Feel Like Giving Up",
+        "description": "Find strength to keep going through difficult seasons."
+    },
+    "when-you-dont-know-what-to-do": {
+        "title": "When You Don't Know What to Do",
+        "description": "Seek wisdom and direction from God."
+    },
+    "when-you-need-direction": {
+        "title": "When You Need Direction",
+        "description": "Seek wisdom and guidance for your next step."
+    },
+    "when-you-feel-far-from-god": {
+        "title": "When You Feel Far From God",
+        "description": "Return to Scripture and rediscover God's presence and grace."
+    },
+    "when-life-feels-unfair": {
+        "title": "When Life Feels Unfair",
+        "description": "Bring questions about injustice to God and trust his justice."
+    },
+    "when-youre-waiting-on-god": {
+        "title": "When You're Waiting on God",
+        "description": "Learn to remain faithful while waiting."
+    },
+    "when-prayers-seem-unanswered": {
+        "title": "When Prayers Seem Unanswered",
+        "description": "Learn to remain faithful while waiting for God's answer."
+    },
+    "when-you-need-strength": {
+        "title": "When You Need Strength",
+        "description": "Find strength and endurance in God's promises."
+    },
+    "when-you-need-hope": {
+        "title": "When You Need Hope",
+        "description": "Refocus your heart on the hope found in God."
+    },
+    "scripture-for-peace": {
+        "title": "Scripture for Peace",
+        "description": "A week of passages about God's peace and presence."
+    },
+    "scripture-for-hope": {
+        "title": "Scripture for Hope",
+        "description": "A week of passages about biblical hope."
+    },
+    "scripture-for-courage": {
+        "title": "Scripture for Courage",
+        "description": "A week of passages about courage and trust."
+    },
+    "scripture-for-rest": {
+        "title": "Scripture for Rest",
+        "description": "A week of passages about rest, trust, and God's care."
+    },
+    "scripture-for-contentment": {
+        "title": "Scripture for Contentment",
+        "description": "A week of passages about finding contentment in God."
+    },
+    "scripture-for-encouragement": {
+        "title": "Scripture for Encouragement",
+        "description": "A week of Scripture to encourage weary hearts."
+    },
+    "scripture-for-confidence-in-god": {
+        "title": "Scripture for Confidence in God",
+        "description": "A week of passages about confidence in God's character."
+    },
+    "scripture-for-worry": {
+        "title": "Scripture for Worry",
+        "description": "A week of passages for bringing worry to God."
+    },
+    "scripture-for-stress": {
+        "title": "Scripture for Stress",
+        "description": "A week of passages about rest, prayer, and trust."
+    },
+    "scripture-for-loneliness": {
+        "title": "Scripture for Loneliness",
+        "description": "A week of passages about God's presence."
+    },
+    "scripture-for-grief": {
+        "title": "Scripture for Grief",
+        "description": "A week of passages about comfort and hope."
+    },
+    "scripture-for-discouragement": {
+        "title": "Scripture for Discouragement",
+        "description": "A week of passages about endurance and encouragement."
+    },
+    "discovering-your-purpose": {
+        "title": "Discovering Your Purpose",
+        "description": "Explore identity, calling, gifts, and service."
+    },
+    "finding-gods-will": {
+        "title": "Finding God's Will",
+        "description": "Learn biblical principles for discerning God's direction."
+    },
+    "walking-in-your-calling": {
+        "title": "Walking in Your Calling",
+        "description": "Explore faithfulness, gifts, service, and calling."
+    },
+    "trusting-gods-plan": {
+        "title": "Trusting God's Plan",
+        "description": "Learn to trust God when the path is unclear."
+    },
+    "making-wise-decisions": {
+        "title": "Making Wise Decisions",
+        "description": "Use biblical wisdom when facing important choices."
+    },
+    "using-your-gifts": {
+        "title": "Using Your Gifts",
+        "description": "Discover how Scripture calls believers to use their gifts."
+    },
+    "faithful-in-small-things": {
+        "title": "Faithful in Small Things",
+        "description": "Learn the value of faithfulness in ordinary responsibilities."
+    },
+    "a-life-of-purpose": {
+        "title": "A Life of Purpose",
+        "description": "Build a purposeful life around God, people, and service."
+    },
+    "21-days-of-discipline": {
+        "title": "21 Days of Discipline",
+        "description": "Build consistency in Scripture, prayer, obedience, and focus."
+    },
+    "30-days-of-prayer": {
+        "title": "30 Days of Prayer",
+        "description": "A month of Scripture-centered prayer."
+    },
+    "30-days-of-faith": {
+        "title": "30 Days of Faith",
+        "description": "Grow your faith through key biblical passages."
+    },
+    "30-days-of-purpose": {
+        "title": "30 Days of Purpose",
+        "description": "Explore identity, calling, gifts, and service."
+    },
+    "30-days-of-wisdom": {
+        "title": "30 Days of Wisdom",
+        "description": "Build practical wisdom from Scripture."
+    },
+    "30-days-of-spiritual-growth": {
+        "title": "30 Days of Spiritual Growth",
+        "description": "Develop a deeper walk with Christ."
+    },
+    "30-days-of-knowing-god": {
+        "title": "30 Days of Knowing God",
+        "description": "Explore God's character, presence, and promises."
+    },
+    "30-days-love-like-jesus": {
+        "title": "30 Days of Love Like Jesus",
+        "description": "Learn to love, forgive, serve, and show compassion."
+    },
+    "draw-near-to-god": {
+        "title": "Draw Near to God",
+        "description": "A month of Scripture focused on seeking God's presence."
+    },
+    "21-days-stand-firm": {
+        "title": "21 Days: Stand Firm",
+        "description": "Study faith, temptation, spiritual strength, and perseverance."
+    },
+    "21-days-find-your-purpose": {
+        "title": "21 Days: Find Your Purpose",
+        "description": "Explore identity, calling, gifts, and obedience."
+    },
+    "21-days-becoming-like-christ": {
+        "title": "21 Days: Becoming More Like Christ",
+        "description": "A focused journey through Christlike character."
+    },
+    "30-days-become-like-christ": {
+        "title": "30 Days: Becoming More Like Christ",
+        "description": "Study the character and practices of Jesus."
+    },
+    "30-days-developing-prayer": {
+        "title": "30 Days: Developing a Prayer Life",
+        "description": "Build a sustainable rhythm of prayer."
+    },
+    "30-days-love": {
+        "title": "30 Days: Love",
+        "description": "Explore biblical love through Scripture."
+    },
+    "21-days-scripture-before-screen-time": {
+        "title": "21 Days: Scripture Before Screen Time",
+        "description": "Build the habit of putting Scripture before digital distraction."
+    },
+    "becoming-a-godly-man": {
+        "title": "Becoming a Godly Man",
+        "description": "Explore biblical character, courage, responsibility, and servant leadership."
+    },
+    "biblical-masculinity": {
+        "title": "Biblical Masculinity",
+        "description": "Study biblical models of strength, humility, responsibility, and service."
+    },
+    "becoming-a-godly-husband": {
+        "title": "Becoming a Godly Husband",
+        "description": "Study sacrificial love, servant leadership, and faithfulness in marriage."
+    },
+    "becoming-a-godly-father": {
+        "title": "Becoming a Godly Father",
+        "description": "Explore biblical responsibility, instruction, love, and example."
+    },
+    "sexual-purity": {
+        "title": "Sexual Purity",
+        "description": "Study holiness, self-control, identity, and honoring God with your body."
+    },
+    "becoming-a-godly-woman": {
+        "title": "Becoming a Godly Woman",
+        "description": "Explore wisdom, courage, faith, strength, and service."
+    },
+    "women-of-faith": {
+        "title": "Women of Faith",
+        "description": "Learn from the faith and courage of women throughout Scripture."
+    },
+    "faith-at-university": {
+        "title": "Faith at University",
+        "description": "Navigate study, friendships, pressure, identity, and faith."
+    },
+    "following-jesus-in-your-20s": {
+        "title": "Following Jesus in Your 20s",
+        "description": "Explore faith, identity, decisions, relationships, and calling."
+    },
+    "social-media-and-faith": {
+        "title": "Social Media & Faith",
+        "description": "Build healthier attention, identity, comparison, and digital habits."
+    },
+    "choosing-your-friends": {
+        "title": "Choosing Your Friends",
+        "description": "Learn to build wise and godly friendships."
+    },
+    "building-your-future": {
+        "title": "Building Your Future",
+        "description": "Think about work, purpose, stewardship, character, and faith."
+    },
+    "handling-success": {
+        "title": "Handling Success",
+        "description": "Learn humility, stewardship, gratitude, and dependence on God."
+    },
+    "handling-failure": {
+        "title": "Handling Failure",
+        "description": "Learn how Scripture responds to failure, repentance, and restoration."
+    },
+    "work-with-purpose": {
+        "title": "Work With Purpose",
+        "description": "Bring faith, excellence, integrity, and service into your work."
+    },
+    "excellence": {
+        "title": "Excellence",
+        "description": "Study diligence, wisdom, integrity, and faithful work."
+    },
+    "integrity-at-work": {
+        "title": "Integrity at Work",
+        "description": "Build a work life shaped by honesty and faithfulness."
+    },
+    "wisdom-in-business": {
+        "title": "Wisdom in Business",
+        "description": "Explore biblical wisdom for leadership, money, work, and decisions."
+    },
+    "biblical-money-management": {
+        "title": "Biblical Money Management",
+        "description": "Develop a biblical perspective on money and stewardship."
+    },
+    "the-generous-life": {
+        "title": "The Generous Life",
+        "description": "Discover generosity as a way of life."
+    },
+    "fasting-and-prayer": {
+        "title": "Fasting & Prayer",
+        "description": "Study biblical examples and principles around fasting and prayer."
+    },
+    "3-days-know-jesus": {
+        "title": "3 Days: Know Jesus",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "3-days-gods-love": {
+        "title": "3 Days: God's Love",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "3-days-finding-hope": {
+        "title": "3 Days: Finding Hope",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "3-days-trusting-god": {
+        "title": "3 Days: Trusting God",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-start-here": {
+        "title": "7 Days: Start Here",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-learning-to-pray": {
+        "title": "7 Days: Learning to Pray",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-gods-promises": {
+        "title": "7 Days: God's Promises",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-finding-peace": {
+        "title": "7 Days: Finding Peace",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-overcoming-fear": {
+        "title": "7 Days: Overcoming Fear",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "7-days-forgiveness": {
+        "title": "7 Days: Forgiveness",
+        "description": "A short Scripture journey designed to be completed in one sitting-sized week or less."
+    },
+    "acts-in-a-day": {
+        "title": "Acts in a Day",
+        "description": "The church from Pentecost to Rome in one day: a morning, a midday and an evening read."
+    },
+    "john-in-a-day": {
+        "title": "John in a Day",
+        "description": "Read the whole Gospel of John between waking and sleeping, in three sittings."
+    },
+    "exodus-story-in-a-day": {
+        "title": "The Exodus Story in a Day",
+        "description": "From slavery in Egypt to the voice on Sinai. Israel’s rescue, told in one day."
+    },
+    "davids-rise-in-a-day": {
+        "title": "David’s Rise in a Day",
+        "description": "Shepherd, giant-slayer, fugitive, king. David’s road to the throne, read in a day."
+    },
+    "revelation-in-a-day": {
+        "title": "Revelation in a Day",
+        "description": "The Bible’s last book read the way it was first heard, all the way through."
+    },
+    "psalms-of-comfort-in-a-day": {
+        "title": "Psalms of Comfort in a Day",
+        "description": "Nine psalms to carry through one day: three for the morning, noon and night."
+    },
+    "mark-in-an-hour": {
+        "title": "Mark in an Hour",
+        "description": "The shortest, fastest Gospel, read in one sitting the way it was written to be."
+    },
+    "romans-in-an-hour": {
+        "title": "Romans in an Hour",
+        "description": "Paul’s fullest letter on grace, read straight through as its first hearers had it."
+    },
+    "prison-letters-in-an-hour": {
+        "title": "Paul’s Prison Letters in an Hour",
+        "description": "Ephesians, Philippians, Colossians and Philemon: four letters written in chains."
+    },
+    "ruth-and-esther-in-an-hour": {
+        "title": "Ruth & Esther in an Hour",
+        "description": "Two women, two foreign courts and one faithful God, in a single sitting."
+    },
+    "beginnings-in-an-hour": {
+        "title": "Beginnings in an Hour",
+        "description": "Creation, the fall, the flood and Babel. The first eleven chapters, at one go."
+    },
+    "teachings-of-jesus-in-an-hour": {
+        "title": "The Teachings of Jesus in an Hour",
+        "description": "The Sermon on the Mount, the parables of the kingdom, and the lost son."
+    },
+    "binge-anxiety-and-peace": {
+        "title": "An Hour on Anxiety & Peace",
+        "description": "What Scripture says to a worried mind, from the psalms to Paul."
+    },
+    "binge-grace": {
+        "title": "An Hour on Grace",
+        "description": "Undeserved kindness, traced from the gospels through the letters."
+    },
+    "binge-prayer": {
+        "title": "An Hour on Prayer",
+        "description": "How the people of God prayed, and what Jesus taught about it."
+    },
+    "binge-forgiveness": {
+        "title": "An Hour on Forgiveness",
+        "description": "Being forgiven, and learning to forgive, from Joseph to Paul."
+    },
+    "binge-faith": {
+        "title": "An Hour on Faith",
+        "description": "Trusting God when it costs something, from Abraham to the apostles."
+    },
+    "binge-suffering-and-hope": {
+        "title": "An Hour on Suffering & Hope",
+        "description": "Honest lament and the hope that outlasts it, from Job to Revelation."
+    }
+}

@@ -27,6 +27,7 @@ clone serves the API correctly on the first request.
 | `src/app/delete-account/`| Account deletion instructions                                    |
 | `src/app/bibles/`        | Translation catalog and per-translation detail pages             |
 | `src/app/read/`          | Online Bible reader                                              |
+| `src/app/invite/`        | Pages behind the app's "Invite a friend" links                    |
 | `src/app/api/bibles/`    | Public Bible API route handlers                                  |
 | `src/lib/bible/`         | Translation allowlist, canon table, validation, data access      |
 | `scripts/`               | Build-time preprocessing                                         |
